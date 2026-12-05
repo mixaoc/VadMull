@@ -1,4 +1,4 @@
-﻿# VadMull
+# VadMull
 
 Un outil de sécurité pour Windows qui tourne **à côté de ton antivirus**, pas à sa place.
 
@@ -15,7 +15,7 @@ Dans [Releases](https://github.com/mixaoc/VadMull/releases/latest) :
 - `VadMull-Setup-x64.exe` : Windows 64 bits (presque tous les PC)
 - `VadMull-Setup-x86.exe` : Windows 32 bits
 
-L'installateur montre ce que fait VadMull et sa politique de confidentialité, puis te laisse choisir le dossier par défaut ou le tien. Windows affichera « éditeur inconnu » : l'installateur n'a pas de certificat payant (les SHA-256 sont dans la release).
+L'installateur montre ce que fait VadMull et sa politique de confidentialité, te laisse choisir le dossier par défaut ou le tien, puis propose de télécharger les moteurs et l'IA (Windows 64 bits). Windows affichera « éditeur inconnu » : l'installateur n'a pas de certificat payant (les SHA-256 sont dans la release).
 À la fin, crée ton mot de passe et ton code à 6 chiffres. Garde ta clé de récupération ailleurs que sur ce PC.
 
 Désinstaller : Paramètres Windows > Applications > VadMull (mot de passe et code demandés).
@@ -34,7 +34,7 @@ Tout perdu ? Démarre en mode sans échec et lance en administrateur `VadMull-Se
 
 ## Moteurs officiels (optionnels)
 
-Installés par `tools\Install-Engines.ps1` (en administrateur) depuis les publications GitHub officielles. Chaque fichier est vérifié par son empreinte avant installation, et VadMull refuse de lancer un moteur modifié.
+L'installateur propose de les télécharger (environ 0,7 Go) depuis leurs publications officielles (GitHub, Microsoft Sysinternals, registre Ollama). Chaque fichier est vérifié par une empreinte SHA-256 écrite dans `tools\Install-Engines.ps1` avant installation, et VadMull refuse de lancer un moteur modifié. Relance l'installateur quand tu veux pour en ajouter ou changer.
 
 | Moteur | Rôle |
 |---|---|
@@ -46,12 +46,23 @@ Installés par `tools\Install-Engines.ps1` (en administrateur) depuis les public
 | Hayabusa | Règles Sigma sur les journaux Windows |
 | osquery | Inventaire comparé |
 | Velociraptor, Volatility 3 | Enquêtes à la demande |
-| Ollama | Modèle local de VadMull AI |
+| Ollama + Qwen 3.5 | Modèle local de VadMull AI |
+
+Tu choisis la taille de l'IA à l'installation, selon ton PC :
+
+| Choix | Modèle | Téléchargement | Pour |
+|---|---|---|---|
+| Complète | Qwen 3.5 9B | 6,1 Go | 16 Go de mémoire ou plus |
+| Équilibrée | Qwen 3.5 4B | 3,1 Go | 8 Go de mémoire |
+| Légère | Qwen 3.5 0.8B | 1,2 Go | PC modestes, portables |
+| Sans IA | | | les moteurs et règles marchent quand même |
+
+Ollama ajoute 1,7 Go la première fois. L'installateur conseille un choix selon la mémoire du PC.
 
 ## Confidentialité
 
 VadMull ne collecte aucune donnée : pas de compte, pas de télémétrie, pas de statistiques, pas de publicité. Tout reste dans `C:\ProgramData\VadMull`.
-Internet ne sert qu'à : télécharger des listes publiques de menaces (abuse.ch) et les signatures des moteurs ; vérifier un fichier en ligne **si tu l'actives** (seule l'empreinte SHA-256 part, jamais le fichier ni son nom) ; chercher le propriétaire d'une IP **sur ton clic**.
+Internet ne sert qu'à : télécharger les moteurs et le modèle d'IA que tu choisis à l'installation (sources officielles) ; télécharger des listes publiques de menaces (abuse.ch) et les signatures des moteurs ; vérifier un fichier en ligne **si tu l'actives** (seule l'empreinte SHA-256 part, jamais le fichier ni son nom) ; chercher le propriétaire d'une IP **sur ton clic**.
 
 ## Compiler
 

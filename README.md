@@ -57,7 +57,7 @@ Antiviruses are good at one thing: deciding whether a file is known to be bad. I
 
 ## Engines
 
-VadMull works on its own, and gets much better with the optional open-source engines. `tools\Install-Engines.ps1` (run as admin) installs them from their official GitHub releases and checks every download against its hash before installing. VadMull refuses to start an engine binary whose hash changed.
+VadMull works on its own, and gets much better with the optional open-source engines. The installer offers to download them for you (about 0.7 GB): every file comes from its official release (GitHub, Microsoft Sysinternals, the Ollama registry) and is checked against a SHA-256 hash pinned in `tools\Install-Engines.ps1` before anything is installed. VadMull refuses to start an engine binary whose hash changed. Run the installer again any time to add or change them.
 
 | Engine | Used for |
 |---|---|
@@ -69,7 +69,18 @@ VadMull works on its own, and gets much better with the optional open-source eng
 | Hayabusa | Sigma rules over Windows event logs |
 | osquery | Inventory diffs |
 | Velociraptor, Volatility 3 | Investigations on demand |
-| Ollama | Local model for VadMull AI |
+| Ollama + Qwen 3.5 | Local model for VadMull AI |
+
+You pick the AI size at install, depending on your PC:
+
+| Choice | Model | Download | For |
+|---|---|---|---|
+| Full | Qwen 3.5 9B | 6.1 GB | 16 GB of RAM or more |
+| Balanced | Qwen 3.5 4B | 3.1 GB | 8 GB of RAM |
+| Light | Qwen 3.5 0.8B | 1.2 GB | modest PCs, laptops |
+| No AI | | | engines and rules still work |
+
+Ollama itself adds 1.7 GB the first time. The installer suggests one based on your memory.
 
 ## Screenshots
 
@@ -78,12 +89,13 @@ VadMull works on its own, and gets much better with the optional open-source eng
 | ![World map](docs/screenshots/map.png) | ![Tools](docs/screenshots/tools.png) |
 | ![Settings](docs/screenshots/settings.png) | ![Appearance](docs/screenshots/appearance.png) |
 
-The installer walks you through what VadMull does, the privacy policy and the install folder:
+The installer walks you through what VadMull does, the privacy policy, the install folder, and which engines and AI model to download:
 
 | | |
 |---|---|
 | ![Installer](docs/screenshots/setup-welcome.png) | ![Features](docs/screenshots/setup-features.png) |
 | ![Privacy](docs/screenshots/setup-privacy.png) | ![Folder](docs/screenshots/setup-folder.png) |
+| ![Engines and AI](docs/screenshots/setup-engines.png) | |
 
 ## Install
 
@@ -92,7 +104,7 @@ Grab the installer from [Releases](https://github.com/mixaoc/VadMull/releases/la
 - `VadMull-Setup-x64.exe` for 64-bit Windows (almost every PC)
 - `VadMull-Setup-x86.exe` for 32-bit Windows
 
-Requires Windows 10 or 11 and .NET Framework 4.8 (already part of Windows). The installer lets you pick the default folder or your own. Windows SmartScreen will say "unknown publisher" because the installer isn't signed with a paid certificate; the SHA-256 of each file is listed in the release notes.
+Requires Windows 10 or 11 and .NET Framework 4.8 (already part of Windows). The installer lets you pick the default folder or your own, then offers the engines and the AI model (64-bit only). Windows SmartScreen will say "unknown publisher" because the installer isn't signed with a paid certificate; the SHA-256 of each file is listed in the release notes.
 
 After installing, set your password and 6-digit code (any TOTP app works). Uninstall from Windows Settings > Apps.
 
@@ -100,7 +112,7 @@ After installing, set your password and 6-digit code (any TOTP app works). Unins
 
 VadMull collects nothing. No account, no telemetry, no analytics, no ads. Scans, alerts, logs and quarantine stay in `C:\ProgramData\VadMull`.
 
-The only network traffic is: downloading public threat lists (abuse.ch) and engine signatures; online file lookup **if you turn it on** (only the SHA-256 is sent to CIRCL / MalwareBazaar, never the file or its name); and an IP owner lookup **when you click** it. The AI runs on your machine.
+The only network traffic is: the engines and AI model you choose at install (from their official sources); downloading public threat lists (abuse.ch) and engine signatures; online file lookup **if you turn it on** (only the SHA-256 is sent to CIRCL / MalwareBazaar, never the file or its name); and an IP owner lookup **when you click** it. The AI runs on your machine.
 
 ## Build
 
