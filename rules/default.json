@@ -1,0 +1,44 @@
+{
+ "version": "2026.12.04.2",
+ "rules": [
+  {"id":"TEST.VADMULL","name":"Fichier de test VadMull (inoffensif)","category":"test","score":100,"confirm":true,"need":"all","text":["VADMULL-STANDARD-TEST-FILE-7f3a91c2-HARMLESS"]},
+
+  {"id":"RAN.SHADOW","name":"Supprime les sauvegardes Windows (clichés instantanés)","category":"ransomware","score":45,"need":"any","text":["vssadmin delete shadows","vssadmin.exe delete shadows","wmic shadowcopy delete","delete shadows /all /quiet"],"wide":["vssadmin delete shadows","vssadmin.exe delete shadows","wmic shadowcopy delete"]},
+  {"id":"RAN.RECOVERY","name":"Désactive la réparation de Windows","category":"ransomware","score":30,"need":"any","text":["recoveryenabled no","bootstatuspolicy ignoreallfailures","wbadmin delete catalog"],"wide":["recoveryenabled no","bootstatuspolicy ignoreallfailures","wbadmin delete catalog"]},
+  { "id": "RAN.NOTE", "name": "Texte de demande de rançon", "category": "ransomware", "score": 40, "need": "2", "text": ["your files have been encrypted", "all your files are encrypted", "all of your files are encrypted", "to decrypt your files", "pay the ransom", "recover your files you must", "buy bitcoin and send", "vos fichiers ont été chiffrés"] },
+
+  {"id":"PS.CRADLE","name":"Télécharge puis exécute du code en mémoire","category":"trojan","kind":"script","score":40,"need":"2","regex":["(downloadstring|downloaddata|invoke-webrequest|\\biwr\\b|\\birm\\b|invoke-restmethod|net\\.webclient)","(\\biex\\b|invoke-expression|\\[scriptblock\\]::create)"]},
+  {"id":"PS.ENCODED","name":"Commande PowerShell cachée (encodée)","category":"trojan","score":25,"need":"any","regex":["powershell(\\.exe)?[^\\r\\n]{0,120}\\s-e(nc|ncodedcommand|c)?\\s+[A-Za-z0-9+/=]{60,}"]},
+  {"id":"PS.HIDDEN","name":"PowerShell invisible sans politique de sécurité","category":"trojan","kind":"script","score":18,"need":"2","regex":["-w(indowstyle)?\\s+h(idden)?","-e(xecution)?p(olicy)?\\s+bypass"]},
+  {"id":"PS.REFLECT","name":"Charge un programme en mémoire sans fichier","category":"trojan","kind":"script","score":35,"need":"2","regex":["reflection\\.assembly\\]::load\\s*\\(","frombase64string"]},
+  {"id":"PS.NATIVE","name":"Script qui manipule la mémoire d'autres programmes","category":"trojan","kind":"script","score":40,"need":"2","regex":["virtualalloc(ex)?","createthread|createremotethread","writeprocessmemory|marshal\\]::copy"]},
+  {"id":"DEF.DISABLE","name":"Tente de couper l'antivirus Windows","category":"trojan","score":40,"need":"any","regex":["set-mppreference[^\\r\\n]{0,80}-disable(realtimemonitoring|behaviormonitoring|ioavprotection|scriptscanning)\\s+(\\$true|1)","add-mppreference[^\\r\\n]{0,40}-exclusion(path|process|extension)","sc(\\.exe)?\\s+(stop|delete|config)\\s+windefend"]},
+  {"id":"DEF.EXCL.BIN","name":"Programme qui ajoute une exclusion à l'antivirus","category":"trojan","kind":"pe","score":30,"need":"any","text":["Add-MpPreference -ExclusionPath","Add-MpPreference -ExclusionProcess","DisableRealtimeMonitoring"],"wide":["Add-MpPreference -ExclusionPath","Add-MpPreference -ExclusionProcess","DisableRealtimeMonitoring"]},
+
+  {"id":"STL.BROWSER","name":"Cherche les mots de passe de plusieurs navigateurs","category":"spyware","kind":"pe","score":35,"need":"3","text":["\\Login Data","\\Local State","logins.json","key4.db","\\Web Data","os_crypt"],"wide":["\\Login Data","\\Local State","logins.json","key4.db","\\Web Data","os_crypt"]},
+  {"id":"STL.DISCORD","name":"Cherche les sessions Discord","category":"spyware","score":30,"need":"2","text":["discord\\Local Storage\\leveldb","discordcanary\\Local Storage\\leveldb","discordptb\\Local Storage\\leveldb","dQw4w9WgXcQ:"],"wide":["discord\\Local Storage\\leveldb","discordcanary\\Local Storage\\leveldb","dQw4w9WgXcQ:"]},
+  {"id":"STL.WALLET","name":"Cherche des portefeuilles de cryptomonnaie","category":"spyware","score":30,"need":"3","text":["wallet.dat","Exodus\\exodus.wallet","Electrum\\wallets","Ethereum\\keystore","atomic\\Local Storage","nkbihfbeogaeaoehlefnkodbefgpgknn"],"wide":["wallet.dat","Exodus\\exodus.wallet","Electrum\\wallets","Ethereum\\keystore","nkbihfbeogaeaoehlefnkodbefgpgknn"]},
+  {"id":"STL.EXFIL","name":"Envoie des données vers un salon Discord ou un bot Telegram","category":"spyware","score":18,"need":"any","text":["discord.com/api/webhooks/","discordapp.com/api/webhooks/","api.telegram.org/bot"],"wide":["discord.com/api/webhooks/","discordapp.com/api/webhooks/","api.telegram.org/bot"]},
+  {"id":"STL.COMBO","name":"Vole des mots de passe puis les envoie","category":"spyware","score":45,"need":"3","regex":["(login data|logins\\.json|key4\\.db)","(api/webhooks/|api\\.telegram\\.org/bot)","(cryptunprotectdata|win32crypt|os_crypt)"]},
+
+  {"id":"RAT.ASYNC","name":"Marqueurs d'un outil d'accès à distance (famille AsyncRAT)","category":"backdoor","kind":"pe","score":70,"need":"3","wide":["Pastebin","Anti_Process","AsyncMutex","Pong","savePlugin","sendPlugin","ActivatePong"]},
+  {"id":"RAT.NJ","name":"Marqueurs d'un outil d'accès à distance (famille njRAT)","category":"backdoor","kind":"pe","score":70,"need":"3","wide":["netsh firewall add allowedprogram","SEE_MASK_NOZONECHECKS","cmd.exe /c ping 0 -n 2 & del","[endof]","|'|'|"]},
+  {"id":"RAT.QUASAR","name":"Marqueurs d'un outil d'accès à distance (famille Quasar)","category":"backdoor","kind":"pe","score":65,"need":"3","text":["Quasar.Common","DoShellExecute","GetKeyloggerLogs","DoProcessStart","GetPasswords"]},
+  {"id":"BAK.REVSHELL","name":"Ouvre une invite de commande à distance","category":"backdoor","kind":"script","score":45,"need":"3","regex":["net\\.sockets\\.tcpclient","getstream\\(\\)","(\\biex\\b|invoke-expression|cmd(\\.exe)?|/bin/sh|subprocess)"]},
+  {"id":"BAK.WMI","name":"S'installe par un abonnement WMI caché","category":"backdoor","score":35,"need":"2","text":["__EventFilter","CommandLineEventConsumer","__FilterToConsumerBinding"]},
+
+  {"id":"PER.STICKY","name":"Détourne les outils d'accessibilité de l'écran de connexion","category":"backdoor","kind":"script","score":45,"need":"2","regex":["image file execution options","(sethc|utilman|osk|magnify|narrator)\\.exe"]},
+  {"id":"PER.WINLOGON","name":"Modifie le démarrage de session Windows","category":"trojan","kind":"script","score":30,"need":"2","regex":["currentversion\\\\winlogon","(userinit|shell)\\b"]},
+  {"id":"PER.HIDETASK","name":"Crée une tâche planifiée depuis un dossier utilisateur","category":"trojan","kind":"script","score":15,"need":"2","regex":["schtasks(\\.exe)?\\s+/create","(appdata|\\\\temp\\\\|\\\\users\\\\public)"]},
+
+  {"id":"MIN.STRATUM","name":"Mineur de cryptomonnaie","category":"pua","score":40,"need":"2","text":["stratum+tcp://","stratum+ssl://","xmrig","donate-level","randomx","cryptonight"]},
+  {"id":"PUA.BUNDLE","name":"Installeur avec offres publicitaires","category":"pua","kind":"pe","score":25,"need":"2","text":["OpenCandy","InstallCore","Amonetize","DomaIQ"],"wide":["OpenCandy","InstallCore","Amonetize","DomaIQ"]},
+
+  {"id":"UAC.BYPASS","name":"Tente de contourner la demande administrateur","category":"trojan","score":40,"need":"2","text":["ms-settings\\shell\\open\\command","mscfile\\shell\\open\\command","DelegateExecute","fodhelper","computerdefaults","eventvwr.exe"],"wide":["ms-settings\\shell\\open\\command","mscfile\\shell\\open\\command","DelegateExecute","fodhelper","computerdefaults"]},
+  {"id":"DRV.VULN","name":"Utilise un pilote vulnérable pour entrer dans le noyau","category":"rootkit","kind":"pe","score":35,"need":"2","text":["iqvw64e","kdmapper","PiDDBCacheTable","MmUnloadedDrivers","ntoskrnl.exe","\\\\.\\RTCore64","\\\\.\\Nal"],"wide":["iqvw64e","kdmapper","\\\\.\\RTCore64","\\\\.\\Nal"]},
+  {"id":"VBS.DROP","name":"Script qui télécharge et lance un fichier","category":"trojan","kind":"script","score":40,"need":"3","regex":["(msxml2\\.xmlhttp|winhttp\\.winhttprequest|microsoft\\.xmlhttp)","(adodb\\.stream|savetofile)","(wscript\\.shell|shell\\.application|\\.run\\b)"]},
+  {"id":"JS.OBF","name":"Script fortement brouillé","category":"trojan","kind":"script","score":20,"need":"2","regex":["(chr\\(\\d+\\)\\s*&\\s*){12,}|(string\\.fromcharcode\\((\\d+,\\s*){20,})","(eval|execute|executeglobal)\\s*\\("]},
+  {"id":"LNK.EXEC","name":"Raccourci qui lance une commande cachée","category":"trojan","kind":"lnk","score":45,"need":"any","wide":["powershell.exe -w","powershell -w","-enc ","mshta http","mshta.exe http","-ep bypass","IEX("]},
+  {"id":"BAT.CERTUTIL","name":"Détourne un outil Windows pour télécharger","category":"trojan","kind":"script","score":30,"need":"any","regex":["certutil(\\.exe)?[^\\r\\n]{0,60}-(urlcache|decode)","bitsadmin(\\.exe)?[^\\r\\n]{0,40}/transfer","regsvr32(\\.exe)?[^\\r\\n]{0,60}/i:http","mshta(\\.exe)?\\s+[\"']?https?:"]}
+ ]
+}
