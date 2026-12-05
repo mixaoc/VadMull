@@ -1,0 +1,7 @@
+bin/
+bin32/
+obj/
+dist/
+keys/
+*.user
+*.log
