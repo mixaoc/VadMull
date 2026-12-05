@@ -21,7 +21,7 @@ using VadMull.UI;
 /// <summary>Installateur et désinstallateur VadMull. VadMull lui-même est dans ce fichier ; les moteurs et l'IA, facultatifs, sont téléchargés depuis leurs sources officielles et vérifiés.</summary>
 static class Setup
 {
-    public const string Svc = "VadMullService", Ver = "3.2.0", Author = "mixaoc", Repo = "https://github.com/mixaoc/VadMull";
+    public const string Svc = "VadMullService", Ver = "3.2.1", Author = "mixaoc", Repo = "https://github.com/mixaoc/VadMull";
     /// <summary>Langue de l'installateur : celle de Windows (français, sinon anglais).</summary>
     public static readonly bool Fr = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fr";
     public static string L(string fr, string en) { return Fr ? fr : en; }
