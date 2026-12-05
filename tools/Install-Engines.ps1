@@ -24,7 +24,7 @@ function Note($id, $dir, $version, $rels, $extra) {
   $o = [ordered]@{ dir = $dir; version = $version; installed = (Now); files = $files }; if ($extra) { foreach ($k in $extra.Keys) { $o[$k] = $extra[$k] } }
   $script:man[$id] = $o; Save; Say "$id $version noté ($($rels.Count) fichier(s) avec empreinte)"
 }
-function Save { $j = $script:man | ConvertTo-Json -Depth 6; [IO.File]::WriteAllText($mf + '.tmp', $j, (New-Object Text.UTF8Encoding $false)); Move-Item -Force ($mf + '.tmp') $mf }
+function Save { $j = $script:man | ConvertTo-Json -Depth 6; [IO.File]::WriteAllText($script:mf + '.tmp', $j, (New-Object Text.UTF8Encoding $false)); Move-Item -Force ($script:mf + '.tmp') $script:mf }
 function Sig($p, $who) { $s = Get-AuthenticodeSignature -LiteralPath $p; if ($s.Status -ne 'Valid' -or $s.SignerCertificate.Subject -notmatch $who) { throw "Signature invalide pour $p : $($s.Status) $($s.SignerCertificate.Subject)" }; Say "Signature valide : $(Split-Path $p -Leaf) ($($s.SignerCertificate.GetNameInfo('SimpleName', $false)))" }
 function Fresh($d) { $t = Join-Path $Root ('_x_' + [IO.Path]::GetRandomFileName()); New-Item -ItemType Directory $t | Out-Null; return $t }
 function Unzip($zip, $dest) { & tar.exe -m -xf $zip -C $dest; if ($LASTEXITCODE -ne 0) { throw "Décompression ratée : $zip" } }
@@ -88,7 +88,7 @@ function Build-Yara($yaraZip) {
   Push-Location $w; $ErrorActionPreference = 'Continue'
   try { for ($round = 0; $round -lt 40; $round++) {
       $list = foreach ($f in $files) { "n$f`:$f.yar" }; $err = & $yc @ext @list $rc 2>&1 | ForEach-Object { "$_" }; if ($LASTEXITCODE -eq 0) { break }
-      $bad = @($err | ForEach-Object { if ($_ -match '(?:^|in )(\d+)\.yar\(\d+\)') { $matches[1] } } | Sort-Object -Unique); if ($bad.Count -eq 0) { throw "yarac : $($err | Select-Object -First 3)" }
+      $bad = @($err | ForEach-Object { if ($_ -match '(?:^|in )(\d+)\.yar\(\d+\)') { $matches[1] } } | Sort-Object -Unique); if ($bad.Count -eq 0) { throw "yarac a échoué (code $LASTEXITCODE) $($err | Select-Object -First 3)" }
       $files = @($files | Where-Object { $bad -notcontains $_ }) } } finally { $ErrorActionPreference = 'Stop'; Pop-Location }
   if (-not (Test-Path $rc)) { throw 'Règles YARA non compilées' }
   $files | ForEach-Object { "n$_`t" + $orig[$_] } | Set-Content (Join-Path $out 'rules.yarc.files.txt') -Encoding UTF8
@@ -118,6 +118,13 @@ if ($TelechargerSeulement) {
 foreach ($d in $Root, $Models) { & icacls.exe $d /inheritance:r /grant:r '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' '*S-1-5-32-545:(OI)(CI)RX' /Q | Out-Null }
 if ($Root -ne 'D:\VadMull\Engines') { try { if (-not (Test-Path 'HKLM:\SOFTWARE\VadMull')) { New-Item -Path 'HKLM:\SOFTWARE\VadMull' | Out-Null }; Set-ItemProperty 'HKLM:\SOFTWARE\VadMull' -Name EnginesDir -Value $Root } catch { Say "Registre protégé par VadMull : EnginesDir non écrit ($($_.Exception.Message))" } }
 
+# ---------------------------------------------------------------- Microsoft Visual C++ (YARA, PRX-SD, capa en ont besoin ; absent d'un Windows neuf)
+if (-not (Test-Path (Join-Path $env:windir 'System32\vcruntime140_1.dll'))) { Step 'Microsoft Visual C++' {
+  if (-not $Telecharger) { throw 'Microsoft Visual C++ Redistributable absent : installe-le depuis https://aka.ms/vs/17/release/vc_redist.x64.exe' }
+  $x = Join-Path $Staging 'dl\vc_redist.x64.exe'; New-Item -ItemType Directory -Force (Split-Path $x) | Out-Null; Say 'Téléchargement : Microsoft Visual C++ Redistributable (Microsoft)'; Get-File 'https://aka.ms/vs/17/release/vc_redist.x64.exe' $x
+  Sig $x 'Microsoft Corporation'; $p = Start-Process $x -ArgumentList '/install /quiet /norestart' -Wait -PassThru; if ($p.ExitCode -notin 0, 1638, 3010) { throw "vc_redist code $($p.ExitCode)" }
+  if (-not (Test-Path (Join-Path $env:windir 'System32\vcruntime140_1.dll'))) { throw 'Visual C++ toujours absent après installation' }; Say "Visual C++ installé (code $($p.ExitCode))"
+} }
 # ---------------------------------------------------------------- ClamAV
 Step 'ClamAV' {
   $z = Pinned 'clamav-1.5.5.win.x64.zip'; $t = Fresh; Unzip $z $t; $src = Get-ChildItem $t -Directory | Select-Object -First 1
@@ -153,7 +160,11 @@ DatabaseMirror database.clamav.net
 Checks 12
 NotifyClamd $d\clamd.conf
 "@ | Set-Content -Encoding ASCII (Join-Path $d 'freshclam.conf')
-  if (-not $SansFreshclam) { Say 'freshclam : téléchargement des signatures (quelques minutes)…'; Push-Location $d; & .\freshclam.exe "--config-file=$d\freshclam.conf" --stdout | Select-Object -Last 6 | ForEach-Object { Say "   $_" }; $c = $LASTEXITCODE; Pop-Location; if ($c -gt 1) { throw "freshclam a échoué (code $c)" } }
+  if (-not $SansFreshclam) { Say 'freshclam : téléchargement des signatures (quelques minutes)…'
+    # Windows neuf : le certificat racine du serveur des signatures n'est téléchargé par Windows qu'au premier accès en HTTPS natif. ClamAV lit le magasin de certificats sans déclencher ce téléchargement.
+    & curl.exe -sS -o NUL -I --connect-timeout 30 https://database.clamav.net/main.cvd 2>$null | Out-Null
+    for ($try = 1; $try -le 3; $try++) { Push-Location $d; & .\freshclam.exe "--config-file=$d\freshclam.conf" --stdout | Select-Object -Last 6 | ForEach-Object { Say "   $_" }; $c = $LASTEXITCODE; Pop-Location; if ($c -le 1) { break }; Say "freshclam : code $c, nouvel essai dans 30 s"; Start-Sleep 30 }
+    if ($c -gt 1) { throw "freshclam a échoué (code $c), voir $lg\freshclam.log" } }
   if (-not (Get-ChildItem $db -Filter '*.c?d')) { throw 'Aucune base de signatures dans db' }
   Push-Location $d
   if (-not (Get-Service ClamD -ErrorAction SilentlyContinue)) { & .\clamd.exe --install-service | Out-Null }
@@ -271,7 +282,7 @@ if ($SansIA) { Say '== Ollama : ignoré (installation sans IA)' } else { Step 'O
       # Le modèle vient du registre officiel d'Ollama ; chaque morceau porte son empreinte SHA-256, revérifiée juste après.
       Say "Téléchargement du modèle $Modele (registre Ollama)…"; $req = [Net.HttpWebRequest]::Create('http://127.0.0.1:11436/api/pull'); $req.Method = 'POST'; $req.ContentType = 'application/json'; $req.Timeout = 600000; $req.ReadWriteTimeout = 600000
       $b = [Text.Encoding]::UTF8.GetBytes((@{ model = $Modele; stream = $true } | ConvertTo-Json -Compress)); $s = $req.GetRequestStream(); $s.Write($b, 0, $b.Length); $s.Close()
-      $all = 0; try { $nm = $Modele.Split(':'); $mf = Invoke-RestMethod "https://registry.ollama.ai/v2/library/$($nm[0])/manifests/$($nm[1])" -Headers @{ Accept = 'application/vnd.docker.distribution.manifest.v2+json' } -TimeoutSec 30; $all = [double]($mf.layers | Measure-Object size -Sum).Sum } catch { }
+      $all = 0; try { $nm = $Modele.Split(':'); $rm = Invoke-RestMethod "https://registry.ollama.ai/v2/library/$($nm[0])/manifests/$($nm[1])" -Headers @{ Accept = 'application/vnd.docker.distribution.manifest.v2+json' } -TimeoutSec 30; $all = [double]($rm.layers | Measure-Object size -Sum).Sum } catch { }
       $rd = New-Object IO.StreamReader($req.GetResponse().GetResponseStream()); $last = -10; $st = ''; $got = @{}
       while (($line = $rd.ReadLine()) -ne $null) { if (-not $line) { continue }; $j = $line | ConvertFrom-Json; if ($j.error) { throw "Ollama : $($j.error)" }; $st = $j.status
         if ($j.digest -and $j.completed) { $got[$j.digest] = [double]$j.completed }
