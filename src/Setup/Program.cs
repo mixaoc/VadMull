@@ -18,10 +18,10 @@ using System.Windows.Media.Imaging;
 using Microsoft.Win32;
 using VadMull.UI;
 
-/// <summary>Installateur et désinstallateur VadMull. Aucun téléchargement : tout est dans ce fichier.</summary>
+/// <summary>Installateur et désinstallateur VadMull. VadMull lui-même est dans ce fichier ; les moteurs et l'IA, facultatifs, sont téléchargés depuis leurs sources officielles et vérifiés.</summary>
 static class Setup
 {
-    public const string Svc = "VadMullService", Ver = "3.1.0", Author = "mixaoc", Repo = "https://github.com/mixaoc/VadMull";
+    public const string Svc = "VadMullService", Ver = "3.2.0", Author = "mixaoc", Repo = "https://github.com/mixaoc/VadMull";
     /// <summary>Langue de l'installateur : celle de Windows (français, sinon anglais).</summary>
     public static readonly bool Fr = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fr";
     public static string L(string fr, string en) { return Fr ? fr : en; }
@@ -46,7 +46,15 @@ static class Setup
         if (a.Contains("/cleanup")) return Cleanup(a);
         if (WrongBits) { if (!a.Contains("/silent")) MessageBox.Show(L("Ce Windows est en 64 bits : installe VadMull-Setup-x64.exe.", "This Windows is 64-bit: install VadMull-Setup-x64.exe instead."), "VadMull", MessageBoxButton.OK, MessageBoxImage.Information); return 3; }
         var dirArg = a.FirstOrDefault(x => x.StartsWith("/dir=", StringComparison.OrdinalIgnoreCase)); if (dirArg != null && Installed() == null) try { Dir = Target(dirArg.Substring(5)); } catch (Exception e) { Log(e.Message); return 1; }
-        if (a.Contains("/silent")) try { Install(s => Log(s)); return 0; } catch (Exception e) { Log(e.ToString()); return 1; }
+        if (a.Contains("/silent")) try
+            {
+                Install(s => Log(s));
+                // /engines : moteurs d'analyse ; /model=qwen3.5:4b (ou none, keep) ; /sysmon : licence Sysinternals acceptée par l'administrateur.
+                var mod = a.FirstOrDefault(x => x.StartsWith("/model=", StringComparison.OrdinalIgnoreCase)); var plan = new Plan { Engines = a.Contains("/engines"), Sysmon = a.Contains("/sysmon"), Model = mod == null ? "" : mod.Substring(7) };
+                if (plan.Model == "none" || plan.Model == "keep") plan.Model = plan.Model == "none" ? null : ""; if (plan.Model != null && plan.Model != "" && !Models.Any(x => x[0] == plan.Model)) { Log("Modèle inconnu : " + plan.Model); return 1; }
+                if (plan.Any && Environment.Is64BitOperatingSystem) return RunEngines(plan, s => { }) == 0 ? 0 : 4; return 0;
+            }
+            catch (Exception e) { Log(e.ToString()); return 1; }
         var app = new Application(); return app.Run(new SetupWindow());
     }
 
@@ -101,6 +109,49 @@ static class Setup
         catch (Exception e) { Log(e.ToString()); if (!a.Contains("/silent")) MessageBox.Show(L("Désinstallation incomplète : ", "Uninstall incomplete: ") + e.Message, "VadMull"); return 1; }
     }
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] static extern bool MoveFileEx(string a, string b, int f);
+
+    // ------------------------------------------------------------------ moteurs et IA
+    /// <summary>Ce que l'utilisateur a choisi. Model : null = pas d'IA, "" = garder celle déjà installée.</summary>
+    public class Plan { public bool Engines, Sysmon; public string Model; public bool Any { get { return Engines || Sysmon || !string.IsNullOrEmpty(Model); } } }
+    public static readonly string[][] Models = { new[] { "qwen3.5:9b", "6,1", "6.1" }, new[] { "qwen3.5:4b", "3,1", "3.1" }, new[] { "qwen3.5:0.8b", "1,2", "1.2" } };
+    [StructLayout(LayoutKind.Sequential)] class MemStatus { public uint Length = 64, Load; public ulong Total, Avail, TotalPage, AvailPage, TotalVirtual, AvailVirtual, AvailExt; }
+    [DllImport("kernel32.dll")] static extern bool GlobalMemoryStatusEx([In, Out] MemStatus m);
+    public static double RamGb() { var m = new MemStatus(); return GlobalMemoryStatusEx(m) ? m.Total / 1073741824.0 : 0; }
+    /// <summary>Le modèle conseillé selon la mémoire du PC : un modèle trop gros rend tout le PC lent.</summary>
+    public static string Suggested() { var r = RamGb(); return r >= 15 ? "qwen3.5:9b" : r >= 7 ? "qwen3.5:4b" : "qwen3.5:0.8b"; }
+    /// <summary>Moteurs déjà installés : leur liste signée engines.json (même dossier que celui que lit le service).</summary>
+    public static string EnginesJson() { var dirs = new List<string>(); try { using (var k = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\VadMull")) { var d = k == null ? null : k.GetValue("EnginesDir") as string; if (!string.IsNullOrEmpty(d)) dirs.Add(d); } } catch { } dirs.Add(@"D:\VadMull\Engines"); dirs.Add(Path.Combine(Data, "Engines")); foreach (var d in dirs) { var f = Path.Combine(d, "engines.json"); if (File.Exists(f)) return f; } return null; }
+    public static string CurrentModel() { try { var f = EnginesJson(); if (f == null) return null; var m = System.Text.RegularExpressions.Regex.Match(File.ReadAllText(f), "\"model\"\\s*:\\s*\"([^\"]+)\""); return m.Success ? m.Groups[1].Value : null; } catch { return null; } }
+    public static bool HasEngines() { try { var f = EnginesJson(); return f != null && File.ReadAllText(f).Contains("\"clamav\""); } catch { return false; } }
+    /// <summary>Lance Install-Engines.ps1 (installé et signé avec VadMull) : chaque fichier vient de sa source officielle et est vérifié par son empreinte SHA-256.
+    /// line reçoit chaque ligne du script. Renvoie le code de sortie (0 : tout est installé).</summary>
+    public static int RunEngines(Plan p, Action<string> line, Action<Process> started = null)
+    {
+        var ps1 = Path.Combine(Dir, "Install-Engines.ps1"); if (!File.Exists(ps1)) throw new Exception(L("Installateur des moteurs absent", "Engine installer missing"));
+        var a = new List<string> { "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "\"" + ps1 + "\"", "-Telecharger" };
+        if (!p.Engines) { var only = new List<string>(); if (p.Sysmon) only.Add("Sysmon"); if (!string.IsNullOrEmpty(p.Model)) only.Add("Ollama"); a.Add("-Seulement"); a.Add(string.Join(",", only)); }
+        if (string.IsNullOrEmpty(p.Model)) a.Add("-SansIA"); else { a.Add("-Modele"); a.Add(p.Model); }
+        if (p.Sysmon) a.Add("-AccepteSysmonEula");
+        Log("Moteurs : powershell " + string.Join(" ", a));
+        var si = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe"), string.Join(" ", a)) { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true, StandardOutputEncoding = System.Text.Encoding.UTF8, StandardErrorEncoding = System.Text.Encoding.UTF8 };
+        using (var pr = new Process { StartInfo = si })
+        {
+            DataReceivedEventHandler h = (s, e) => { if (e.Data == null) return; var t = System.Text.RegularExpressions.Regex.Replace(e.Data, @"^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\s+", ""); Log("  " + t); line(t); };
+            pr.OutputDataReceived += h; pr.ErrorDataReceived += h; pr.Start(); if (started != null) started(pr); pr.BeginOutputReadLine(); pr.BeginErrorReadLine(); pr.WaitForExit(); pr.WaitForExit(); return pr.ExitCode;
+        }
+    }
+    /// <summary>Une ligne du script en clair pour l'assistant (le script écrit en français). null : ligne gardée seulement dans le journal.</summary>
+    public static string Friendly(string t)
+    {
+        if (t.StartsWith("== ")) return t.Contains("ignoré") ? null : L("Installation : ", "Installing: ") + t.Substring(3);
+        if (t.StartsWith("Téléchargement du modèle ")) return L(t, "Downloading the model " + t.Substring(25).Replace("(registre Ollama)", "(Ollama registry)"));
+        if (t.StartsWith("Téléchargement : ")) return L(t, "Downloading: " + t.Substring(17).Replace(" Mo,", " MB,").Replace("(Microsoft Sysinternals)", "(Microsoft Sysinternals)"));
+        var m = System.Text.RegularExpressions.Regex.Match(t, @"^Modèle (\S+) : (\d+) % de ([\d,\.]+) Go"); if (m.Success) return L(t, "Model " + m.Groups[1].Value + ": " + m.Groups[2].Value + " % of " + m.Groups[3].Value.Replace(',', '.') + " GB");
+        if (t.StartsWith("freshclam")) return L("ClamAV : téléchargement des signatures (quelques minutes)…", "ClamAV: downloading signatures (a few minutes)…");
+        if (t.StartsWith("Règles YARA compilées")) return L(t, "YARA rules compiled");
+        if (t.StartsWith("Vérification de chaque morceau")) return L("Vérification du modèle", "Checking the model");
+        return null;
+    }
     /// <summary>Rétablit Internet pour les programmes isolés par VadMull.</summary>
     static void Unblock() { try { dynamic fw = Activator.CreateInstance(Type.GetTypeFromProgID("HNetCfg.FwPolicy2")); var l = new List<string>(); foreach (dynamic r in fw.Rules) { string n = r.Name; if (n != null && n.StartsWith("VadMull")) l.Add(n); } foreach (var n in l) fw.Rules.Remove(n); } catch (Exception e) { Log("Pare-feu : " + e.Message); } }
 }
@@ -131,7 +182,7 @@ class SetupWindow : Window
     static TextBlock Link(string text, string url) { var l = new TextBlock { Text = text, Foreground = Accent, FontSize = 13, Cursor = System.Windows.Input.Cursors.Hand, TextDecorations = TextDecorations.Underline, HorizontalAlignment = HorizontalAlignment.Center }; l.MouseLeftButtonUp += (s, e) => { try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); } catch { } }; return l; }
     void Steps(int at)
     {
-        steps.Children.Clear(); var names = new[] { L("Bienvenue", "Welcome"), L("Fonctions", "Features"), L("Confidentialité", "Privacy"), L("Dossier", "Folder"), L("Installation", "Install") };
+        steps.Children.Clear(); var names = new[] { L("Bienvenue", "Welcome"), L("Fonctions", "Features"), L("Confidentialité", "Privacy"), L("Dossier", "Folder"), L("Moteurs et IA", "Engines and AI"), L("Installation", "Install") };
         for (int i = 0; i < names.Length; i++) { var dot = new Border { Width = i == at ? 22 : 8, Height = 8, CornerRadius = new CornerRadius(4), Background = i <= at ? (Brush)Brushes.White : Edge, Margin = new Thickness(0, 0, 6, 0), VerticalAlignment = VerticalAlignment.Center }; steps.Children.Add(dot); }
         steps.Children.Add(new TextBlock { Text = "  " + names[Math.Min(at, names.Length - 1)], Foreground = Dim, FontSize = 12.5, VerticalAlignment = VerticalAlignment.Center });
     }
@@ -183,7 +234,7 @@ class SetupWindow : Window
         var txt = new StackPanel(); Action<string, string> h = (fr, en) => { var x = T(L(fr, en), 14.5, false, true); x.Margin = new Thickness(0, 6, 0, 4); txt.Children.Add(x); }; Action<string, string> para = (fr, en) => txt.Children.Add(T(L(fr, en), 13, true));
         h("Aucune donnée collectée", "No data collected"); para("VadMull ne collecte aucune donnée. Pas de compte, pas de télémétrie, pas de statistiques d'utilisation, pas de publicité, pas de traceur. Le développeur ne reçoit rien de ton PC.", "VadMull collects no data. No account, no telemetry, no usage statistics, no ads, no trackers. The developer receives nothing from your PC.");
         h("Tout reste sur ce PC", "Everything stays on this PC"); para("Analyses, alertes, journal, quarantaine et réglages sont gardés en local (dossier ProgramData\\VadMull et ton profil Windows). L'IA tourne sur ton PC : tes fichiers ne sont envoyés à aucun service d'IA.", "Scans, alerts, log, quarantine and settings are stored locally (ProgramData\\VadMull and your Windows profile). The AI runs on your PC: your files are never sent to any AI service.");
-        h("Ce qui peut utiliser Internet", "What may use the Internet"); para("• Téléchargement de listes publiques de menaces (abuse.ch) et des signatures des moteurs installés (ClamAV, YARA…). Ce sont de simples téléchargements : rien sur toi n'est envoyé, mais ces serveurs voient ton adresse IP comme pour tout téléchargement.\n• Seulement si tu l'actives : vérification en ligne d'un fichier. Seule son empreinte SHA-256 part (CIRCL, MalwareBazaar), jamais le fichier ni son nom.\n• Seulement sur ton clic : le propriétaire d'une adresse IP (whois).", "• Downloading public threat lists (abuse.ch) and signatures for the installed engines (ClamAV, YARA…). These are plain downloads: nothing about you is sent, but those servers see your IP address like for any download.\n• Only if you turn it on: online file lookup. Only the SHA-256 hash is sent (CIRCL, MalwareBazaar), never the file or its name.\n• Only when you click: the owner of an IP address (whois).");
+        h("Ce qui peut utiliser Internet", "What may use the Internet"); para("• Si tu les choisis à l'étape suivante : téléchargement des moteurs et du modèle d'IA depuis leurs sources officielles (GitHub, Microsoft Sysinternals, registre Ollama).\n• Téléchargement de listes publiques de menaces (abuse.ch) et des signatures des moteurs installés (ClamAV, YARA…). Ce sont de simples téléchargements : rien sur toi n'est envoyé, mais ces serveurs voient ton adresse IP comme pour tout téléchargement.\n• Seulement si tu l'actives : vérification en ligne d'un fichier. Seule son empreinte SHA-256 part (CIRCL, MalwareBazaar), jamais le fichier ni son nom.\n• Seulement sur ton clic : le propriétaire d'une adresse IP (whois).", "• If you choose them in the next steps: downloading the engines and the AI model from their official sources (GitHub, Microsoft Sysinternals, Ollama registry).\n• Downloading public threat lists (abuse.ch) and signatures for the installed engines (ClamAV, YARA…). These are plain downloads: nothing about you is sent, but those servers see your IP address like for any download.\n• Only if you turn it on: online file lookup. Only the SHA-256 hash is sent (CIRCL, MalwareBazaar), never the file or its name.\n• Only when you click: the owner of an IP address (whois).");
         h("Tes droits", "Your rights"); para("Rien n'est vendu ni partagé. Le code source est public : tu peux vérifier tout ce qui est écrit ici. À la désinstallation, tu choisis de garder ou d'effacer tes données.", "Nothing is sold or shared. The source code is public, so you can check everything written here. When uninstalling, you choose to keep or erase your data.");
         h("Limites", "Limits"); para("VadMull complète ton antivirus, il ne le remplace pas. Aucun logiciel ne détecte toutes les menaces : garde Windows et ton antivirus à jour.", "VadMull complements your antivirus, it does not replace it. No software catches every threat: keep Windows and your antivirus up to date.");
         var ok = new CheckBox { Content = L("J'ai lu la politique de confidentialité et je l'accepte", "I have read and accept the privacy policy"), Foreground = Brushes.White, FontSize = 13.5, IsChecked = accepted, Margin = new Thickness(0, 12, 0, 0), Cursor = System.Windows.Input.Cursors.Hand };
@@ -195,7 +246,7 @@ class SetupWindow : Window
     void Folder()
     {
         var p = new StackPanel(); p.Children.Add(T(L("Où installer VadMull ?", "Where should VadMull be installed?"), 24, false, true));
-        if (update) { p.Children.Add(Card(new StackPanel { Children = { T(L("Mise à jour de la version installée dans :", "Updating the version installed in:"), 13.5, true), T(Setup.Dir, 14, false, true) } })); Show(3, p, B(L("Retour", "Back"), false, Privacy), B(L("Mettre à jour", "Update"), true, Go)); return; }
+        if (update) { p.Children.Add(Card(new StackPanel { Children = { T(L("Mise à jour de la version installée dans :", "Updating the version installed in:"), 13.5, true), T(Setup.Dir, 14, false, true) } })); Show(3, p, B(L("Retour", "Back"), false, Privacy), B(L("Suivant", "Next"), true, Next)); return; }
         p.Children.Add(T(L("Le dossier est verrouillé : seuls Windows et les administrateurs peuvent y écrire. Il faut environ 3 Mo.", "The folder is locked: only Windows and administrators can write to it. About 3 MB is needed."), 13, true));
         var path = T(chosen, 13.5, false, true); var err = T("", 12.5); err.Foreground = new SolidColorBrush(Color.FromRgb(251, 146, 60));
         var def = new RadioButton { Content = L("Dossier par défaut  ·  ", "Default folder  ·  ") + Setup.Default, Foreground = Brushes.White, FontSize = 13.5, GroupName = "dir", IsChecked = chosen.Equals(Setup.Default, StringComparison.OrdinalIgnoreCase), Margin = new Thickness(0, 8, 0, 10), Cursor = System.Windows.Input.Cursors.Hand };
@@ -203,25 +254,79 @@ class SetupWindow : Window
         var browse = B(L("Parcourir…", "Browse…"), false, () => { using (var d = new System.Windows.Forms.FolderBrowserDialog { Description = L("Dossier d'installation (un sous-dossier VadMull y sera créé)", "Install folder (a VadMull subfolder will be created in it)"), SelectedPath = Path.GetDirectoryName(chosen) ?? "" }) if (d.ShowDialog() == System.Windows.Forms.DialogResult.OK) { try { chosen = Setup.Target(d.SelectedPath); path.Text = chosen; err.Text = ""; own.IsChecked = true; } catch (Exception e) { err.Text = e.Message; } } }); browse.HorizontalAlignment = HorizontalAlignment.Left; browse.Margin = new Thickness(26, 0, 0, 8);
         def.Checked += (s, e) => { chosen = Setup.Default; path.Text = chosen; err.Text = ""; }; browse.IsEnabled = own.IsChecked == true; own.Checked += (s, e) => browse.IsEnabled = true; own.Unchecked += (s, e) => browse.IsEnabled = false;
         var box = new StackPanel(); box.Children.Add(def); box.Children.Add(own); box.Children.Add(browse); box.Children.Add(new Border { Height = 1, Background = Edge, Margin = new Thickness(0, 6, 0, 10) }); box.Children.Add(T(L("Installation dans :", "Installing to:"), 12.5, true)); box.Children.Add(path); box.Children.Add(err); p.Children.Add(Card(box));
-        Show(3, p, B(L("Retour", "Back"), false, Privacy), B(L("Installer", "Install"), true, () => { Setup.Dir = chosen; Go(); }));
+        Show(3, p, B(L("Retour", "Back"), false, Privacy), B(L("Suivant", "Next"), true, () => { Setup.Dir = chosen; Next(); }));
     }
-    // ---------- 5. installation
+    // ---------- 5. moteurs et IA
+    readonly Setup.Plan plan = new Setup.Plan { Engines = !Setup.HasEngines(), Model = Setup.CurrentModel() != null ? "" : Setup.Suggested() };
+    Process running; string doneEngines, failedEngines; int engineCode = -1;
+    void Next() { if (Environment.Is64BitOperatingSystem) Engines(); else { plan.Engines = plan.Sysmon = false; plan.Model = null; Go(); } }
+    void Engines()
+    {
+        var p = new StackPanel(); p.Children.Add(T(L("Moteurs d'analyse et IA", "Analysis engines and AI"), 24, false, true));
+        p.Children.Add(T(L("Facultatif, mais c'est ce qui rend VadMull vraiment utile. Chaque fichier est téléchargé depuis sa source officielle et vérifié par son empreinte SHA-256 avant d'être installé. Tu pourras relancer cet installateur plus tard pour changer de choix.", "Optional, but this is what makes VadMull really useful. Every file is downloaded from its official source and checked against its SHA-256 hash before being installed. You can run this installer again later to change your choice."), 13, true));
+        var total = T("", 13, false, true); total.Margin = new Thickness(0, 10, 0, 0); var cur = Setup.CurrentModel(); bool hasOllama = cur != null;
+        Action upd = () => { double gb = (plan.Engines ? .7 : 0) + (plan.Sysmon && !plan.Engines ? .01 : 0); if (!string.IsNullOrEmpty(plan.Model)) { gb += (hasOllama ? 0 : 1.7) + (plan.Model == cur ? 0 : double.Parse(Setup.Models.First(x => x[0] == plan.Model)[2], System.Globalization.CultureInfo.InvariantCulture)); } total.Text = gb < .05 ? L("Rien à télécharger.", "Nothing to download.") : L("À télécharger : environ ", "To download: about ") + gb.ToString("0.0", Setup.Fr ? new System.Globalization.CultureInfo("fr-FR") : System.Globalization.CultureInfo.InvariantCulture) + L(" Go", " GB"); };
+        Func<string, bool, CheckBox> chk = (s, on) => new CheckBox { Content = new TextBlock { Text = s, TextWrapping = TextWrapping.Wrap }, Foreground = Brushes.White, FontSize = 13.5, IsChecked = on, Margin = new Thickness(0, 0, 0, 4), Cursor = System.Windows.Input.Cursors.Hand };
+        var eng = chk(L("Moteurs d'analyse  ·  environ 0,7 Go", "Analysis engines  ·  about 0.7 GB") + (Setup.HasEngines() ? L("  (déjà installés : coche pour les réinstaller)", "  (already installed: tick to reinstall)") : ""), plan.Engines);
+        eng.Checked += (s, e) => { plan.Engines = true; upd(); }; eng.Unchecked += (s, e) => { plan.Engines = false; upd(); };
+        var sys = chk(L("Sysmon, le journal détaillé de Windows : j'accepte la licence Microsoft Sysinternals", "Sysmon, Windows' detailed event log: I accept the Microsoft Sysinternals license"), plan.Sysmon); sys.Margin = new Thickness(0, 10, 0, 2);
+        sys.Checked += (s, e) => { plan.Sysmon = true; upd(); }; sys.Unchecked += (s, e) => { plan.Sysmon = false; upd(); };
+        var lic = Link(L("Lire la licence Sysinternals", "Read the Sysinternals license"), "https://learn.microsoft.com/sysinternals/license-terms"); lic.HorizontalAlignment = HorizontalAlignment.Left; lic.Margin = new Thickness(22, 0, 0, 0);
+        var c1 = new StackPanel(); c1.Children.Add(eng); var d1 = T("ClamAV, YARA, capa, Hayabusa (Sigma), osquery, Fibratus, PRX-SD, Velociraptor, Volatility", 12.5, true); d1.Margin = new Thickness(22, 0, 0, 0); c1.Children.Add(d1); c1.Children.Add(sys); c1.Children.Add(lic);
+        var c2 = new StackPanel(); c2.Children.Add(T(L("VadMull AI (locale, avec Ollama)", "VadMull AI (local, with Ollama)"), 14.5, false, true));
+        Func<string, string, string, RadioButton> rad = (val, head, sub) => { var r = new RadioButton { GroupName = "ai", Foreground = Brushes.White, FontSize = 13.5, Margin = new Thickness(0, 0, 0, 7), Cursor = System.Windows.Input.Cursors.Hand, IsChecked = plan.Model == val }; var sp = new StackPanel(); sp.Children.Add(new TextBlock { Text = head, FontWeight = FontWeights.SemiBold }); sp.Children.Add(new TextBlock { Text = sub, Foreground = Dim, FontSize = 12.5, TextWrapping = TextWrapping.Wrap }); r.Content = sp; r.Checked += (s, e) => { plan.Model = val; upd(); }; return r; };
+        if (hasOllama) c2.Children.Add(rad("", L("Garder l'IA actuelle", "Keep the current AI"), cur));
+        c2.Children.Add(rad("qwen3.5:9b", L("Complète  ·  Qwen 3.5 9B  ·  6,1 Go", "Full  ·  Qwen 3.5 9B  ·  6.1 GB"), L("La meilleure analyse. Conseillée avec 16 Go de mémoire ou plus.", "The best analysis. Recommended with 16 GB of memory or more.")));
+        c2.Children.Add(rad("qwen3.5:4b", L("Équilibrée  ·  Qwen 3.5 4B  ·  3,1 Go", "Balanced  ·  Qwen 3.5 4B  ·  3.1 GB"), L("Bonne analyse, deux fois moins gourmande. Pour 8 Go de mémoire.", "Good analysis at half the cost. For 8 GB of memory.")));
+        c2.Children.Add(rad("qwen3.5:0.8b", L("Légère  ·  Qwen 3.5 0.8B  ·  1,2 Go", "Light  ·  Qwen 3.5 0.8B  ·  1.2 GB"), L("Consomme très peu, pour les PC modestes ou portables. Explications plus simples.", "Uses very little, for modest PCs or laptops. Simpler explanations.")));
+        c2.Children.Add(rad(null, L("Sans IA", "No AI"), L("Les moteurs et les règles fonctionnent sans elle.", "Engines and rules work without it.")));
+        c2.Children.Add(T(L("Ce PC a ", "This PC has ") + Math.Round(Setup.RamGb()) + L(" Go de mémoire. Ollama ajoute 1,7 Go la première fois. L'IA ne travaille que quand il y a quelque chose à expliquer et libère sa mémoire pendant les jeux.", " GB of memory. Ollama adds 1.7 GB the first time. The AI only works when there is something to explain and frees its memory during games."), 12, true));
+        p.Children.Add(Card(c1)); p.Children.Add(new Border { Height = 12 }); p.Children.Add(Card(c2)); p.Children.Add(total); upd();
+        Show(4, Scroll(p), B(L("Retour", "Back"), false, Folder), B(update ? L("Mettre à jour", "Update") : L("Installer", "Install"), true, Go));
+    }
+    // ---------- 6. installation
     void Go()
     {
-        var say = T(L("Préparation", "Preparing"), 14, true, false, true); var bar = new Border { Height = 4, Width = 140, CornerRadius = new CornerRadius(2), Background = Accent, HorizontalAlignment = HorizontalAlignment.Left }; var tr = new TranslateTransform(); bar.RenderTransform = tr; var track = new Border { Height = 4, Width = 360, CornerRadius = new CornerRadius(2), Background = Edge, ClipToBounds = true, Child = bar, Margin = new Thickness(0, 10, 0, 0) };
+        var say = T(L("Préparation", "Preparing"), 14, true, false, true); var stepTxt = T("", 12, true, false, true); var bar = new Border { Height = 4, Width = 140, CornerRadius = new CornerRadius(2), Background = Accent, HorizontalAlignment = HorizontalAlignment.Left }; var tr = new TranslateTransform(); bar.RenderTransform = tr; var track = new Border { Height = 4, Width = 360, CornerRadius = new CornerRadius(2), Background = Edge, ClipToBounds = true, Child = bar, Margin = new Thickness(0, 10, 0, 0) };
         tr.BeginAnimation(TranslateTransform.XProperty, new System.Windows.Media.Animation.DoubleAnimation(-140, 360, TimeSpan.FromSeconds(1.4)) { RepeatBehavior = System.Windows.Media.Animation.RepeatBehavior.Forever });
-        var p = new StackPanel { VerticalAlignment = VerticalAlignment.Center }; p.Children.Add(Mark(84)); p.Children.Add(T(L("Installation", "Installing"), 24, false, true, true)); p.Children.Add(say); p.Children.Add(track); p.Children.Add(T(Setup.Dir, 12, true, false, true)); Show(4, p);
+        var p = new StackPanel { VerticalAlignment = VerticalAlignment.Center }; p.Children.Add(Mark(84)); p.Children.Add(T(L("Installation", "Installing"), 24, false, true, true)); p.Children.Add(say); p.Children.Add(track); p.Children.Add(stepTxt); p.Children.Add(T(Setup.Dir, 12, true, false, true)); Show(5, p);
+        int nSteps = plan.Engines ? 9 + (plan.Sysmon ? 1 : 0) + (string.IsNullOrEmpty(plan.Model) ? 0 : 1) : (plan.Sysmon ? 1 : 0) + (string.IsNullOrEmpty(plan.Model) ? 0 : 1); int at = 0;
         Task.Run(() =>
         {
-            try { Setup.Install(s => Dispatcher.BeginInvoke(new Action(() => say.Text = s))); Dispatcher.BeginInvoke(new Action(End)); }
-            catch (Exception e) { Setup.Log(e.ToString()); Dispatcher.BeginInvoke(new Action(() => { var q = new StackPanel { VerticalAlignment = VerticalAlignment.Center }; q.Children.Add(Mark(72)); q.Children.Add(T(L("Installation impossible", "Installation failed"), 22, false, true, true)); q.Children.Add(T(e.Message, 13.5, true, false, true)); Show(4, q, B(L("Fermer", "Close"), false, Close), B(L("Réessayer", "Retry"), true, Go)); })); }
+            try { Setup.Install(s => Dispatcher.BeginInvoke(new Action(() => say.Text = s))); }
+            catch (Exception e) { Setup.Log(e.ToString()); Dispatcher.BeginInvoke(new Action(() => { var q = new StackPanel { VerticalAlignment = VerticalAlignment.Center }; q.Children.Add(Mark(72)); q.Children.Add(T(L("Installation impossible", "Installation failed"), 22, false, true, true)); q.Children.Add(T(e.Message, 13.5, true, false, true)); Show(5, q, B(L("Fermer", "Close"), false, Close), B(L("Réessayer", "Retry"), true, Go)); })); return; }
+            if (plan.Any) try
+                {
+                    Dispatcher.BeginInvoke(new Action(() => { say.Text = L("Moteurs et IA : préparation", "Engines and AI: preparing"); stepTxt.Text = L("Ça peut prendre un moment selon ta connexion. Tu peux utiliser ton PC pendant ce temps.", "This can take a while depending on your connection. You can keep using your PC meanwhile."); }));
+                    engineCode = Setup.RunEngines(plan, t =>
+                    {
+                        if (t.StartsWith("Installés : ")) doneEngines = t.Substring(12); if (t.StartsWith("Ratés : ")) failedEngines = t.Substring(8);
+                        var f = Setup.Friendly(t); if (f == null) return; if (t.StartsWith("== ")) at++;
+                        Dispatcher.BeginInvoke(new Action(() => { say.Text = f; if (at > 0) stepTxt.Text = L("Étape ", "Step ") + at + " / " + Math.Max(nSteps, at); }));
+                    }, pr => running = pr);
+                }
+                catch (Exception e) { Setup.Log(e.ToString()); failedEngines = e.Message; }
+            running = null; Dispatcher.BeginInvoke(new Action(End));
         });
+    }
+    protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
+    {
+        var pr = running; if (pr == null) { base.OnClosing(e); return; }
+        if (MessageBox.Show(this, L("Les moteurs et l'IA s'installent encore. Arrêter maintenant ?\nVadMull reste installé ; tu pourras relancer cet installateur plus tard.", "The engines and AI are still installing. Stop now?\nVadMull stays installed; you can run this installer again later."), "VadMull", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) { e.Cancel = true; return; }
+        try { Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "taskkill.exe"), "/T /F /PID " + pr.Id) { CreateNoWindow = true, UseShellExecute = false }).WaitForExit(10000); } catch { }
+        base.OnClosing(e);
     }
     void End()
     {
         var p = new StackPanel { VerticalAlignment = VerticalAlignment.Center }; p.Children.Add(Mark(92)); p.Children.Add(T(L("VadMull est installé", "VadMull is installed"), 26, false, true, true));
+        if (plan.Any)
+        {
+            if (engineCode == 0) p.Children.Add(T(L("Moteurs et IA installés et vérifiés : ", "Engines and AI installed and verified: ") + doneEngines, 13, true, false, true));
+            else { if (!string.IsNullOrEmpty(doneEngines)) p.Children.Add(T(L("Installés : ", "Installed: ") + doneEngines, 13, true, false, true)); var w = T(L("Pas installé : ", "Not installed: ") + (failedEngines ?? L("arrêté", "stopped")) + L("\nRelance l'installateur pour réessayer (journal : ", "\nRun the installer again to retry (log: ") + Path.Combine(Path.GetTempPath(), "VadMull-Setup.log") + ")", 12.5, false, false, true); w.Foreground = new SolidColorBrush(Color.FromRgb(251, 146, 60)); p.Children.Add(w); }
+        }
+        else if (!Environment.Is64BitOperatingSystem) p.Children.Add(T(L("Les moteurs d'analyse et l'IA demandent un Windows 64 bits : VadMull fonctionne ici avec ses propres règles.", "The analysis engines and the AI need 64-bit Windows: VadMull works here with its own rules."), 13, true, false, true));
         p.Children.Add(T(L("Dernière étape : crée ton mot de passe et ton code à 6 chiffres. Sans eux, aucun réglage sensible ne peut être changé.", "Last step: create your password and 6-digit code. Without them, no sensitive setting can be changed."), 13.5, true, false, true));
         p.Children.Add(new Border { Height = 8 }); p.Children.Add(Link(L("Le projet sur GitHub", "The project on GitHub"), Setup.Repo));
-        Show(4, p, B(L("Plus tard", "Later"), false, () => { Setup.OpenUi(); Close(); }), B(L("Configurer maintenant", "Set up now"), true, () => { Process.Start(new ProcessStartInfo(Path.Combine(Setup.Dir, "VadMull.exe"), "--enroll") { UseShellExecute = false }); Setup.OpenUi(); Close(); }));
+        Show(5, p, B(L("Plus tard", "Later"), false, () => { Setup.OpenUi(); Close(); }), B(L("Configurer maintenant", "Set up now"), true, () => { Process.Start(new ProcessStartInfo(Path.Combine(Setup.Dir, "VadMull.exe"), "--enroll") { UseShellExecute = false }); Setup.OpenUi(); Close(); }));
     }
 }
