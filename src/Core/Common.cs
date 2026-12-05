@@ -14,7 +14,7 @@ namespace VadMull.Core
     public static class App
     {
         public const string Name = "VadMull";
-        public const string Version = "3.1.0";
+        public const string Version = "3.2.0";
         public const string ServiceName = "VadMullService";
         public const string PipeName = "VadMull.Engine.v1";
         /// <summary>Plusieurs moteurs de développement côte à côte. Ignoré dans la version installée : rien ne peut détourner l'interface vers un autre moteur.</summary>

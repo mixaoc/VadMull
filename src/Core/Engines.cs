@@ -181,7 +181,7 @@ namespace VadMull.Core
             {
                 var t = T(c[0]); var o = m.O(c[0]); t.Version = o.S("version"); t.Installed = o.L("installed");
                 if (c[0] == "wazuh" || c[0] == "cape") { t.State = "non installé"; t.Ok = false; t.Detail = c[2]; continue; }
-                if (!m.Has(c[0])) { t.State = "absent"; t.Ok = false; t.Detail = "Pas installé. Lance tools\\Install-Engines.ps1 en administrateur."; continue; }
+                if (!m.Has(c[0])) { t.State = "absent"; t.Ok = false; t.Detail = "Pas installé. Relance VadMull-Setup.exe (dossier de VadMull) et coche « Moteurs d'analyse »."; continue; }
                 try { ToolState(t, o); } catch (Exception e) { t.State = "erreur"; t.Ok = false; t.Detail = e.Message; }
                 Mod("ext." + t.Id, t.Ok || t.OnDemand, t.Name + " : " + t.Detail);
             }
