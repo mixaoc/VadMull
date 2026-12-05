@@ -1,15 +1,19 @@
 ﻿<#
-  Installe les moteurs officiels à côté de VadMull, à lancer en administrateur.
-  Tout vient de D:\VadMull\Staging (téléchargé depuis les dépôts GitHub officiels, empreintes notées dans manifest.txt).
-  Chaque archive est revérifiée avant d'être décompressée. Chaque programme installé est noté avec son empreinte
-  dans engines.json : VadMull refuse de lancer un programme dont l'empreinte a changé.
+  Installe les moteurs officiels à côté de VadMull, à lancer en administrateur (l'installateur VadMull le lance lui-même).
+  -Telecharger : chaque fichier est téléchargé depuis la publication officielle (GitHub, Sysinternals, registre Ollama)
+                 et vérifié par l'empreinte SHA-256 écrite plus bas, avant d'être décompressé.
+  Sans -Telecharger : tout vient du dossier Staging (empreintes dans Staging\manifest.txt).
+  Chaque programme installé est noté avec son empreinte dans engines.json : VadMull refuse de lancer un programme dont l'empreinte a changé.
+  -Modele : modèle de VadMull AI (qwen3.5:9b, 4b, 2b ou 0.8b). -SansIA : pas d'Ollama.
   -AccepteSysmonEula : seulement si l'utilisateur a accepté la licence Sysinternals.
 #>
-param([switch]$AccepteSysmonEula, [string[]]$Seulement, [string]$Staging = $(if (Test-Path 'D:\VadMull') { 'D:\VadMull\Staging' } else { "$env:ProgramData\VadMull\Staging" }), [string]$Root = $(if (Test-Path 'D:\VadMull') { 'D:\VadMull\Engines' } else { "$env:ProgramData\VadMull\Engines" }), [string]$Models = $(if (Test-Path 'D:\VadMull') { 'D:\VadMull\Models' } else { "$env:ProgramData\VadMull\Models" }), [switch]$SansFreshclam)
-$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
-if (-not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'À lancer en administrateur.' }
-New-Item -ItemType Directory -Force $Root, $Models | Out-Null
-$log = Join-Path $Root 'install.log'
+param([switch]$AccepteSysmonEula, [string[]]$Seulement, [string]$Staging = $(if (Test-Path 'D:\VadMull') { 'D:\VadMull\Staging' } else { "$env:ProgramData\VadMull\Staging" }), [string]$Root = $(if (Test-Path 'D:\VadMull') { 'D:\VadMull\Engines' } else { "$env:ProgramData\VadMull\Engines" }), [string]$Models = $(if (Test-Path 'D:\VadMull') { 'D:\VadMull\Models' } else { "$env:ProgramData\VadMull\Models" }), [switch]$SansFreshclam, [switch]$Telecharger, [ValidateSet('qwen3.5:9b', 'qwen3.5:4b', 'qwen3.5:2b', 'qwen3.5:0.8b')][string]$Modele = 'qwen3.5:9b', [switch]$SansIA, [switch]$TelechargerSeulement)
+$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+if ($TelechargerSeulement) { $Telecharger = $true }; if ($Seulement) { $Seulement = @($Seulement | ForEach-Object { $_ -split ',' } | Where-Object { $_ }) }
+try { if ([Console]::IsOutputRedirected) { [Console]::OutputEncoding = New-Object Text.UTF8Encoding $false } } catch { }
+if (-not $TelechargerSeulement -and -not ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'À lancer en administrateur.' }
+if (-not [Environment]::Is64BitOperatingSystem) { throw 'Les moteurs demandent un Windows 64 bits.' }
+if ($TelechargerSeulement) { New-Item -ItemType Directory -Force $Staging | Out-Null; $log = Join-Path $Staging 'download.log' } else { New-Item -ItemType Directory -Force $Root, $Models | Out-Null; $log = Join-Path $Root 'install.log' }
 function Say($m) { $l = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + '  ' + $m; Write-Host $l; Add-Content -Path $log -Value $l -Encoding UTF8 }
 function Sha($p) { (Get-FileHash -Algorithm SHA256 -LiteralPath $p).Hash.ToLower() }
 function Now { [long]([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()) }
@@ -29,12 +33,85 @@ function Step($name, [scriptblock]$b) { if ($Seulement -and -not ($Seulement | W
 $ok = @(); $bad = @()
 
 # ---------------------------------------------------------------- 1. empreintes des téléchargements
-$pins = @{}; foreach ($l in Get-Content (Join-Path $Staging 'manifest.txt')) { $a = $l.Split('|'); if ($a.Count -ge 5) { $pins[$a[2]] = @{ repo = $a[0]; tag = $a[1]; sha = $a[3].ToLower() } } }
+# dépôt | version | fichier | SHA-256 | taille. « src-<commit>.zip » = code source du dépôt à ce commit précis.
+$Official = @'
+Cisco-Talos/clamav|clamav-1.5.5|clamav-1.5.5.win.x64.zip|90169f5e551010bfbd0208b50d9b2fa8988ef396cccbd46b0cc8cae03e22a4a4|225800047
+VirusTotal/yara|v4.6.0|yara-4.6.0-2443-win64.zip|5e7124f173ed442458429ac0f79a4db2c024cc183c595737d477a7575d81e6dc|2238893
+Yara-Rules/rules|0f93570194a80d2f2032869055808b0ddcdfb360|src-0f93570194a80d2f2032869055808b0ddcdfb360.zip|e8f856b3914044bd07b6053fe7c1976353df038894d2e35a8c965e42affa1f4d|1717904
+Neo23x0/signature-base|a09dc48ba4078e10d725169e860ef6a7fa598d79|src-a09dc48ba4078e10d725169e860ef6a7fa598d79.zip|46ec409a4306b7f1ab142d315ac4bd3a0dcbe42b76f116e73c3a1f0e5948dff2|2284553
+openprx/prx-sd|v0.2.3|sd-windows-x86_64.exe|0baac7e2a50b5d7809f4a3fbbd5041f66ee50b49d23d9ce79762e115f6e9d130|32921600
+rabbitstack/fibratus|v3.1.1|fibratus-3.1.1-amd64.msi|d30003c8b7631d204e5b293965d3bf8e0f0f80f99ca0141f90782e39279b48f2|18190336
+olafhartong/sysmon-modular|configs-a45dedb13a43|sysmonconfig.xml|64bec37ba849c5f2934a55d2a29e7ddfae46a30d56f7f2908d1f8a454898797e|360048
+osquery/osquery|5.24.1|osquery-5.24.1.windows_x86_64.zip|a71d6d3f57b9fb051988c341fd5186c548fcf83bc94f73cc2cc0a83d702391e9|19799491
+Velocidex/velociraptor|v0.77.4|velociraptor-v0.77.4-windows-amd64.exe.gz|e90820fc0a129bb76e9990560d8620d4a3b7759a902e473c9887e8bcbe128512|28846714
+mandiant/capa|v10.0.0|capa-v10.0.0-windows.zip|8712991044321dbb2a5b0d60f7a5327a50c9c30a295e7ddb5c1088cb17fb59df|36108928
+volatilityfoundation/volatility3|v2.28.2|volatility3-win-exes-2.28.2.zip|7ccd2394589bf15d88fb20b242157b93771bce26c0b3aafbba8f2c168a337fa5|43727508
+Velocidex/WinPmem|v4.0.rc1|go-winpmem_amd64_1.0-rc2_signed.exe|86691bb4af2c17dd9ec4834c04a99ad51e04f780a07d1b05bc382a5d1892e0c4|5257728
+Yamato-Security/hayabusa|v4.5.1|hayabusa-4.5.1-win-x64.zip|fb93b5c3c5b723d51ed1f8893354a1a8df627ced185e86d6c75e644fc9229eac|16443666
+ollama/ollama|v0.40.21|ollama-windows-amd64.zip|fa72024c5efea1161a595d09838e045f2a100feb8ab0c01f4d5b3c9d92c64130|1742541101
+'@
+$pins = @{}; $lines = if ($Telecharger) { $Official -split "`r?`n" } else { Get-Content (Join-Path $Staging 'manifest.txt') }
+foreach ($l in $lines) { $a = $l.Split('|'); if ($a.Count -ge 5) { $pins[$a[2]] = @{ repo = $a[0]; tag = $a[1]; sha = $a[3].ToLower(); size = [long]$a[4] } } }
+function Url($name) { $p = $pins[$name]; if ($name -like 'src-*.zip') { "https://codeload.github.com/$($p.repo)/zip/$($p.tag)" } else { "https://github.com/$($p.repo)/releases/download/$($p.tag)/$name" } }
+function Get-File($url, $out) {
+  $part = "$out.part"; & curl.exe -sSL --fail --retry 4 --retry-delay 5 --connect-timeout 30 -C - -A 'VadMull-Setup' -o $part $url
+  if ($LASTEXITCODE -ne 0) { & curl.exe -sSL --fail --retry 4 --retry-delay 5 --connect-timeout 30 -A 'VadMull-Setup' -o $part $url }
+  if ($LASTEXITCODE -ne 0) { Remove-Item -Force $part -ErrorAction SilentlyContinue; throw "Téléchargement impossible : $url (curl $LASTEXITCODE)" }
+  Move-Item -Force $part $out
+}
+function Fetch($name) {
+  $p = $pins[$name]; if (-not $p) { throw "Aucune empreinte notée pour $name" }
+  $d = Join-Path $Staging 'dl'; New-Item -ItemType Directory -Force $d | Out-Null; $o = Join-Path $d $name
+  if ((Test-Path -LiteralPath $o) -and (Sha $o) -eq $p.sha) { return }
+  if (Get-ChildItem -LiteralPath $Staging -Recurse -File -Filter $name | Where-Object { $_.FullName -notmatch '\\_x_' -and (Sha $_.FullName) -eq $p.sha }) { return }
+  Say ("Téléchargement : {0} ({1:N0} Mo, {2})" -f $name, ($p.size / 1MB), $p.repo); Get-File (Url $name) $o
+  $h = Sha $o; if ($h -ne $p.sha) { Remove-Item -Force $o; throw "Empreinte différente pour $name : $h (attendu $($p.sha)). Fichier effacé, rien n'est installé." }
+}
 function Pinned($name) {
-  $f = Get-ChildItem -LiteralPath $Staging -Recurse -File -Filter $name | Where-Object { $_.FullName -notmatch '\\_x_' } | Sort-Object { $_.FullName.Length } | Select-Object -First 1
-  if (-not $f) { throw "Téléchargement absent : $name" }; $p = $pins[$name]; if (-not $p) { throw "Aucune empreinte notée pour $name" }
-  $h = Sha $f.FullName; if ($h -ne $p.sha) { throw "Empreinte différente pour $name : $h (attendu $($p.sha)). Rien n'est installé depuis ce fichier." }
+  if ($Telecharger) { Fetch $name }
+  $p = $pins[$name]; if (-not $p) { throw "Aucune empreinte notée pour $name" }
+  $f = Get-ChildItem -LiteralPath $Staging -Recurse -File -Filter $name | Where-Object { $_.FullName -notmatch '\\_x_' -and $_.FullName -notmatch '\.part$' } | Where-Object { (Sha $_.FullName) -eq $p.sha } | Sort-Object { $_.FullName.Length } | Select-Object -First 1
+  if (-not $f) { throw "Téléchargement absent ou modifié : $name (attendu $($p.sha))" }
   Say "Empreinte vérifiée : $name ($($p.repo) $($p.tag))"; return $f.FullName
+}
+function Tmp { $t = Join-Path $Staging ('_x_' + [IO.Path]::GetRandomFileName()); New-Item -ItemType Directory $t | Out-Null; return $t }
+
+# Règles YARA : sources des deux dépôts à un commit fixe, compilées ici. Un fichier que YARA refuse est retiré, puis on recommence.
+function Build-Yara($yaraZip) {
+  $out = Join-Path $Staging 'yara'; New-Item -ItemType Directory -Force $out | Out-Null
+  $t = Tmp; Unzip $yaraZip $t; $yc = (Get-ChildItem $t -Recurse -Filter yarac64.exe | Select-Object -First 1).FullName
+  $src = @(); foreach ($z in 'src-0f93570194a80d2f2032869055808b0ddcdfb360.zip', 'src-a09dc48ba4078e10d725169e860ef6a7fa598d79.zip') { $s = Tmp; Unzip (Pinned $z) $s; $src += $s }
+  $skip = 'inverse|anomal|cloaking|thor_|generic_|_index\.yar$|\\index\.yar|deprecated|mobile|\\utils\\|packers|antidebug|capabilit|crypto|yara_mixed|expl_|vuln_drivers|gen_susp|configured_|keyword|\\cve_rules\\|\\vendor\\'
+  $w = Tmp; $n = 0; $orig = @{}
+  foreach ($s in $src) { Get-ChildItem $s -Recurse -Include *.yar, *.yara | Where-Object { $_.FullName.Substring($s.Length) -notmatch $skip } | ForEach-Object { $n++; Copy-Item $_.FullName "$w\$n.yar"; $orig["$n"] = $_.FullName.Substring($s.Length + 1) } }
+  $files = @(1..$n | ForEach-Object { "$_" }); $ext = @('-d', 'filename=', '-d', 'filepath=', '-d', 'extension=', '-d', 'filetype=', '-d', 'owner=', '-w'); $rc = Join-Path $out 'rules.yarc'
+  Push-Location $w; $ErrorActionPreference = 'Continue'
+  try { for ($round = 0; $round -lt 40; $round++) {
+      $list = foreach ($f in $files) { "n$f`:$f.yar" }; $err = & $yc @ext @list $rc 2>&1 | ForEach-Object { "$_" }; if ($LASTEXITCODE -eq 0) { break }
+      $bad = @($err | ForEach-Object { if ($_ -match '(?:^|in )(\d+)\.yar\(\d+\)') { $matches[1] } } | Sort-Object -Unique); if ($bad.Count -eq 0) { throw "yarac : $($err | Select-Object -First 3)" }
+      $files = @($files | Where-Object { $bad -notcontains $_ }) } } finally { $ErrorActionPreference = 'Stop'; Pop-Location }
+  if (-not (Test-Path $rc)) { throw 'Règles YARA non compilées' }
+  $files | ForEach-Object { "n$_`t" + $orig[$_] } | Set-Content (Join-Path $out 'rules.yarc.files.txt') -Encoding UTF8
+  # Règles qui sonnent sur des programmes sains : gardées, mais jamais comptées seules.
+  'CAP_HookExKeylogger', 'Cerberus', 'GenerateTLSClientHelloPacket_Test', 'maldoc_find_kernel32_base_method_1', 'maldoc_getEIP_method_1', 'maldoc_indirect_function_call_3', 'PlugX', 'PoetRat_Python', 'powershell', 'ppaction', 'Rooter', 'RooterStrings', 'SharedStrings', 'spyeye', 'Wimmie', 'WimmieStrings', 'with_sqlite' | Set-Content (Join-Path $out 'noisy.txt') -Encoding ASCII
+  Say "Règles YARA compilées : $($files.Count) fichiers gardés sur $n"
+  foreach ($d in @($t, $w) + $src) { Remove-Item -Recurse -Force $d -ErrorAction SilentlyContinue }
+}
+# PRX-SD : son dossier de données d'origine (règles intégrées), créé par le programme lui-même.
+function Init-PrxSd($sd) {
+  $data = Join-Path $Staging 'prxsd\data'; if (Test-Path (Join-Path $data 'config.json')) { return }; New-Item -ItemType Directory -Force $data | Out-Null
+  $empty = Join-Path $Staging 'vide.txt'; [IO.File]::WriteAllText($empty, '')
+  $p = Start-Process -FilePath $sd -ArgumentList "--data-dir `"$data`" info" -NoNewWindow -PassThru -RedirectStandardInput $empty -RedirectStandardOutput (Join-Path $Staging 'prxsd-info.txt')
+  for ($i = 0; $i -lt 90 -and -not $p.HasExited; $i++) { Start-Sleep 1; if (Test-Path (Join-Path $data 'config.json')) { Start-Sleep 3; break } }; if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
+  if (-not (Test-Path (Join-Path $data 'config.json'))) { throw 'PRX-SD n''a pas créé son dossier de données' }
+}
+# Sysmon : publié par Microsoft (Sysinternals), vérifié par sa signature Microsoft à l'installation.
+function Fetch-Sysmon { $x = Join-Path $Staging 'sysmon\x'; if (Test-Path (Join-Path $x 'Sysmon64.exe')) { return }; New-Item -ItemType Directory -Force $x | Out-Null; $z = Join-Path $Staging 'sysmon\Sysmon.zip'; Say 'Téléchargement : Sysmon (Microsoft Sysinternals)'; Get-File 'https://download.sysinternals.com/files/Sysmon.zip' $z; Unzip $z $x }
+
+if ($TelechargerSeulement) {
+  foreach ($k in @($pins.Keys | Sort-Object)) { if ($SansIA -and $k -like 'ollama-*') { continue }; Fetch $k }
+  if (-not (Test-Path (Join-Path $Staging 'yara\rules.yarc'))) { Build-Yara (Pinned 'yara-4.6.0-2443-win64.zip') }
+  Say 'Téléchargements terminés et vérifiés.'; exit 0
 }
 
 # Les dossiers du moteur : seuls SYSTEM et les administrateurs écrivent, les utilisateurs lisent et lancent.
@@ -89,7 +166,8 @@ NotifyClamd $d\clamd.conf
 
 # ---------------------------------------------------------------- YARA + règles
 Step 'YARA' {
-  $z = Pinned 'yara-4.6.0-2443-win64.zip'; $d = Join-Path $Root 'yara'; New-Item -ItemType Directory -Force $d | Out-Null; $t = Fresh; Unzip $z $t
+  $z = Pinned 'yara-4.6.0-2443-win64.zip'; if (-not (Test-Path (Join-Path $Staging 'yara\rules.yarc'))) { Build-Yara $z }
+  $d = Join-Path $Root 'yara'; New-Item -ItemType Directory -Force $d | Out-Null; $t = Fresh; Unzip $z $t
   foreach ($e in 'yara64.exe', 'yarac64.exe') { $f = Get-ChildItem $t -Recurse -Filter $e | Select-Object -First 1; Copy-Item -Force $f.FullName (Join-Path $d $e) }; Remove-Item -Recurse -Force $t
   foreach ($e in 'rules.yarc', 'noisy.txt') { Copy-Item -Force (Join-Path $Staging "yara\$e") (Join-Path $d $e) }
   $n = (Get-Content (Join-Path $Staging 'yara\rules.yarc.files.txt')).Count
@@ -100,7 +178,7 @@ Step 'YARA' {
 
 # ---------------------------------------------------------------- PRX-SD
 Step 'PRX-SD' {
-  $x = Pinned 'sd-windows-x86_64.exe'; $d = Join-Path $Root 'prxsd'; New-Item -ItemType Directory -Force $d | Out-Null; Copy-Item -Force $x (Join-Path $d 'sd.exe')
+  $x = Pinned 'sd-windows-x86_64.exe'; Init-PrxSd $x; $d = Join-Path $Root 'prxsd'; New-Item -ItemType Directory -Force $d | Out-Null; Copy-Item -Force $x (Join-Path $d 'sd.exe')
   $empty = Join-Path $Root 'vide.txt'; [IO.File]::WriteAllText($empty, ''); $data = Join-Path $d 'data'; Mirror (Join-Path $Staging 'prxsd\data') $data
   foreach ($junk in 'yara\packer', 'yara\test', 'quarantine') { $p = Join-Path $data $junk; if (Test-Path $p) { Remove-Item -Recurse -Force $p } }   # règles de compresseurs : trop de fausses alertes ; jamais de quarantaine par PRX-SD
   $cfg = Get-Content (Join-Path $data 'config.json') -Raw | ConvertFrom-Json; $cfg.signatures_dir = "$data\signatures"; $cfg.yara_rules_dir = "$data\yara"; $cfg.quarantine_dir = "$d\inutilise"; $cfg.scan_threads = 2
@@ -139,7 +217,7 @@ Step 'Fibratus' {
 
 # ---------------------------------------------------------------- Sysmon + sysmon-modular
 if ($AccepteSysmonEula) { Step 'Sysmon' {
-  $ErrorActionPreference = 'Continue'; $cfg = Pinned 'sysmonconfig.xml'; $exe = Join-Path $Staging 'sysmon\x\Sysmon64.exe'; Sig $exe 'Microsoft'
+  if ($Telecharger) { Fetch-Sysmon }; $ErrorActionPreference = 'Continue'; $cfg = Pinned 'sysmonconfig.xml'; $exe = Join-Path $Staging 'sysmon\x\Sysmon64.exe'; Sig $exe 'Microsoft'
   $dst = Join-Path $Root 'sysmon'; New-Item -ItemType Directory -Force $dst | Out-Null; Copy-Item -Force $exe, $cfg $dst; $e2 = Join-Path $dst 'Sysmon64.exe'; $c2 = Join-Path $dst 'sysmonconfig.xml'
   $svc = Get-Service Sysmon64, Sysmon -ErrorAction SilentlyContinue | Select-Object -First 1
   if ($svc) { $exe = if ($svc.Name -eq 'Sysmon') { Join-Path $env:windir 'System32\Sysmon.exe' } else { $e2 }; (& $exe -accepteula -c $c2 2>&1) | ForEach-Object { Say "   $_" } }
@@ -179,25 +257,40 @@ Step 'Hayabusa (règles Sigma)' {
 }
 
 # ---------------------------------------------------------------- Ollama + modèle local
-Step 'Ollama' {
+if ($SansIA) { Say '== Ollama : ignoré (installation sans IA)' } else { Step 'Ollama' {
   $z = Pinned 'ollama-windows-amd64.zip'; $d = Join-Path $Root 'ollama'; Get-Process ollama -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$d*" -or $_.Path -like "$Staging*" } | Stop-Process -Force
   New-Item -ItemType Directory -Force $d | Out-Null; Unzip $z $d; Sig (Join-Path $d 'ollama.exe') 'Ollama'
   $sm = Join-Path $Staging 'models'; if (Test-Path (Join-Path $sm 'blobs')) { foreach ($sub in Get-ChildItem $sm) { $to = Join-Path $Models $sub.Name; if (Test-Path $to) { Mirror $sub.FullName $to; Remove-Item -Recurse -Force $sub.FullName } else { Move-Item $sub.FullName $to } } }
-  & icacls.exe "$Models\*" /reset /T /C /Q | Out-Null
-  Say 'Vérification de chaque morceau du modèle (son nom est son empreinte)…'
-  foreach ($b in Get-ChildItem (Join-Path $Models 'blobs') -File) { $want = $b.Name -replace '^sha256-', ''; if ((Sha $b.FullName) -ne $want) { throw "Morceau du modèle abîmé ou modifié : $($b.Name)" } }
+  & icacls.exe "$Models\*" /reset /T /C /Q 2>$null | Out-Null
   $env:OLLAMA_HOST = '127.0.0.1:11436'; $env:OLLAMA_MODELS = $Models; $env:OLLAMA_NO_CLOUD = '1'; $env:OLLAMA_NOPRUNE = '1'
   $p = Start-Process -FilePath (Join-Path $d 'ollama.exe') -ArgumentList 'serve' -WindowStyle Hidden -PassThru
   try { $tags = $null; for ($i = 0; $i -lt 30 -and -not $tags; $i++) { Start-Sleep 1; try { $tags = Invoke-RestMethod 'http://127.0.0.1:11436/api/tags' -TimeoutSec 3 } catch { } }
-    $m = $tags.models | Where-Object { $_.name -eq 'qwen3.5:9b' } | Select-Object -First 1; if (-not $m) { throw 'Modèle qwen3.5:9b introuvable par Ollama' }
-    $show = Invoke-RestMethod 'http://127.0.0.1:11436/api/show' -Method Post -Body '{"model":"qwen3.5:9b"}' -ContentType 'application/json' -TimeoutSec 30
+    if (-not $tags) { throw 'Ollama ne répond pas' }
+    if (-not ($tags.models | Where-Object { $_.name -eq $Modele })) {
+      if (-not $Telecharger) { throw "Modèle $Modele introuvable par Ollama" }
+      # Le modèle vient du registre officiel d'Ollama ; chaque morceau porte son empreinte SHA-256, revérifiée juste après.
+      Say "Téléchargement du modèle $Modele (registre Ollama)…"; $req = [Net.HttpWebRequest]::Create('http://127.0.0.1:11436/api/pull'); $req.Method = 'POST'; $req.ContentType = 'application/json'; $req.Timeout = 600000; $req.ReadWriteTimeout = 600000
+      $b = [Text.Encoding]::UTF8.GetBytes((@{ model = $Modele; stream = $true } | ConvertTo-Json -Compress)); $s = $req.GetRequestStream(); $s.Write($b, 0, $b.Length); $s.Close()
+      $all = 0; try { $nm = $Modele.Split(':'); $mf = Invoke-RestMethod "https://registry.ollama.ai/v2/library/$($nm[0])/manifests/$($nm[1])" -Headers @{ Accept = 'application/vnd.docker.distribution.manifest.v2+json' } -TimeoutSec 30; $all = [double]($mf.layers | Measure-Object size -Sum).Sum } catch { }
+      $rd = New-Object IO.StreamReader($req.GetResponse().GetResponseStream()); $last = -10; $st = ''; $got = @{}
+      while (($line = $rd.ReadLine()) -ne $null) { if (-not $line) { continue }; $j = $line | ConvertFrom-Json; if ($j.error) { throw "Ollama : $($j.error)" }; $st = $j.status
+        if ($j.digest -and $j.completed) { $got[$j.digest] = [double]$j.completed }
+        $tot = if ($all -gt 0) { $all } elseif ($j.total) { [double]$j.total } else { 0 }; $done = if ($all -gt 0) { ($got.Values | Measure-Object -Sum).Sum } else { [double]$j.completed }
+        if ($tot -gt 0 -and $done) { $pc = [int][Math]::Min(100, [Math]::Floor(100 * $done / $tot)); if ($pc -ge $last + 10) { $last = $pc - ($pc % 10); Say ("Modèle {0} : {1} % de {2:N1} Go" -f $Modele, $last, ($tot / 1GB)) } } }
+      $rd.Close(); if ($st -ne 'success') { throw "Téléchargement du modèle incomplet ($st)" }
+      $tags = Invoke-RestMethod 'http://127.0.0.1:11436/api/tags' -TimeoutSec 10
+    }
+    Say 'Vérification de chaque morceau du modèle (son nom est son empreinte)…'
+    foreach ($bl in Get-ChildItem (Join-Path $Models 'blobs') -File) { $want = $bl.Name -replace '^sha256-', ''; if ((Sha $bl.FullName) -ne $want) { throw "Morceau du modèle abîmé ou modifié : $($bl.Name)" } }
+    $m = $tags.models | Where-Object { $_.name -eq $Modele } | Select-Object -First 1; if (-not $m) { throw "Modèle $Modele introuvable par Ollama" }
+    $show = Invoke-RestMethod 'http://127.0.0.1:11436/api/show' -Method Post -Body (@{ model = $Modele } | ConvertTo-Json -Compress) -ContentType 'application/json' -TimeoutSec 30
     $lic = if ($show.license -match 'Apache License') { 'Apache-2.0' } else { ($show.license -split "`n")[0] }
     Say "Modèle : $($m.name) · $($m.details.parameter_size) · $($m.details.quantization_level) · empreinte $($m.digest) · licence $lic"
     Note 'ollama' $d ((& (Join-Path $d 'ollama.exe') --version) -join ' ' -replace '.*?(\d+\.\d+\.\d+).*', '$1') @('ollama.exe') @{ models = $Models; model = $m.name; digest = $m.digest; model_t = (Now); model_license = $lic; model_size = $m.size; model_params = $m.details.parameter_size + ' ' + $m.details.quantization_level }
   } finally { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue; Get-Process ollama -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$d*" } | Stop-Process -Force -ErrorAction SilentlyContinue }
-}
+} }
 
 # ---------------------------------------------------------------- fin
-Get-ChildItem $Root -Directory -Filter '_x_*' | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+Get-ChildItem $Root, $Staging -Directory -Filter '_x_*' -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
 & icacls.exe "$Root\*" /reset /T /C /Q | Out-Null
 Say ("Installés : " + ($ok -join ', ')); if ($bad.Count) { Say ("Ratés : " + ($bad -join ' | ')); exit 1 } else { Say 'Tout est installé.'; exit 0 }
