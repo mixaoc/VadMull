@@ -1,0 +1,821 @@
+fr|en|de|es|it|pt|nl|pl|ru|ar|tr|zh|ja|ko
+Accueil|Home|Start|Inicio|Home|Início|Start|Start|Главная|الرئيسية|Ana sayfa|主页|ホーム|홈
+Analyse|Scan|Scan|Análisis|Scansione|Análise|Scan|Skanowanie|Проверка|فحص|Tarama|扫描|スキャン|검사
+Alertes|Alerts|Warnungen|Alertas|Avvisi|Alertas|Meldingen|Alerty|Оповещения|التنبيهات|Uyarılar|警报|アラート|알림
+Quarantaine|Quarantine|Quarantäne|Cuarentena|Quarantena|Quarentena|Quarantaine|Kwarantanna|Карантин|الحجر|Karantina|隔离区|隔離|격리
+Programmes|Programs|Programme|Programas|Programmi|Programas|Programma's|Programy|Программы|البرامج|Programlar|程序|プログラム|프로그램
+Réseau|Network|Netzwerk|Red|Rete|Rede|Netwerk|Sieć|Сеть|الشبكة|Ağ|网络|ネットワーク|네트워크
+Accès sensibles|Sensitive access|Sensible Zugriffe|Accesos sensibles|Accessi sensibili|Acessos sensíveis|Gevoelige toegang|Wrażliwy dostęp|Важный доступ|وصول حساس|Hassas erişim|敏感访问|重要アクセス|민감한 접근
+IA et règles|AI and rules|KI und Regeln|IA y reglas|IA e regole|IA e regras|AI en regels|AI i reguły|ИИ и правила|الذكاء الاصطناعي والقواعد|Yapay zekâ ve kurallar|AI 与规则|AIとルール|AI 및 규칙
+Journal|Log|Protokoll|Registro|Registro|Registo|Logboek|Dziennik|Журнал|السجل|Günlük|日志|ログ|로그
+Sécurité|Security|Sicherheit|Seguridad|Sicurezza|Segurança|Beveiliging|Bezpieczeństwo|Безопасность|الأمان|Güvenlik|安全|セキュリティ|보안
+Réglages|Settings|Einstellungen|Ajustes|Impostazioni|Definições|Instellingen|Ustawienia|Настройки|الإعدادات|Ayarlar|设置|設定|설정
+Globe|Globe|Globus|Globo|Globo|Globo|Wereldbol|Globus|Глобус|الكرة الأرضية|Küre|地球|地球儀|지구본
+Contrôle du PC|PC check|PC-Prüfung|Revisión del PC|Controllo del PC|Verificação do PC|Pc-controle|Kontrola komputera|Проверка ПК|فحص الحاسوب|Bilgisayar denetimi|电脑检查|PC点検|PC 점검
+Incidents|Incidents|Vorfälle|Incidentes|Incidenti|Incidentes|Incidenten|Incydenty|Инциденты|الحوادث|Olaylar|事件|インシデント|사건
+Matériel|Hardware|Hardware|Hardware|Hardware|Hardware|Hardware|Sprzęt|Оборудование|العتاد|Donanım|硬件|ハードウェア|하드웨어
+Assistant|Assistant|Assistent|Asistente|Assistente|Assistente|Assistent|Asystent|Помощник|المساعد|Asistan|助手|アシスタント|도우미
+Outils|Tools|Werkzeuge|Herramientas|Strumenti|Ferramentas|Hulpmiddelen|Narzędzia|Инструменты|الأدوات|Araçlar|工具|ツール|도구
+Tu es protégé|You are protected|Du bist geschützt|Estás protegido|Sei protetto|Está protegido|Je bent beschermd|Jesteś chroniony|Вы защищены|أنت محمي|Korunuyorsun|您已受到保护|保護されています|보호 중
+Protection partielle|Partial protection|Teilschutz|Protección parcial|Protezione parziale|Proteção parcial|Gedeeltelijke bescherming|Ochrona częściowa|Частичная защита|حماية جزئية|Kısmi koruma|部分保护|一部保護|부분 보호
+Menace à traiter|Threat to handle|Bedrohung prüfen|Amenaza por tratar|Minaccia da gestire|Ameaça por tratar|Dreiging behandelen|Zagrożenie do sprawdzenia|Есть угроза|تهديد ينتظر قرارك|İlgilenilecek tehdit|有威胁待处理|要対応の脅威|처리할 위협
+Mode maintenance|Maintenance mode|Wartungsmodus|Modo mantenimiento|Modalità manutenzione|Modo de manutenção|Onderhoudsmodus|Tryb konserwacji|Режим обслуживания|وضع الصيانة|Bakım modu|维护模式|メンテナンス|유지보수 모드
+Protection coupée|Protection off|Schutz aus|Protección desactivada|Protezione disattivata|Proteção desligada|Bescherming uit|Ochrona wyłączona|Защита отключена|الحماية متوقفة|Koruma kapalı|保护已关闭|保護オフ|보호 꺼짐
+Moteur arrêté|Engine stopped|Engine gestoppt|Motor detenido|Motore fermo|Motor parado|Engine gestopt|Silnik zatrzymany|Движок остановлен|المحرك متوقف|Motor durdu|引擎已停止|エンジン停止|엔진 중지
+Menace confirmée|Confirmed threat|Bestätigte Bedrohung|Amenaza confirmada|Minaccia confermata|Ameaça confirmada|Bevestigde dreiging|Potwierdzone zagrożenie|Подтверждённая угроза|تهديد مؤكد|Doğrulanmış tehdit|已确认的威胁|確認済みの脅威|확인된 위협
+Menace probable|Probable threat|Wahrscheinliche Bedrohung|Amenaza probable|Minaccia probabile|Ameaça provável|Waarschijnlijke dreiging|Prawdopodobne zagrożenie|Вероятная угроза|تهديد محتمل|Olası tehdit|可能的威胁|脅威の可能性大|유력한 위협
+Comportement suspect|Suspicious behavior|Verdächtiges Verhalten|Comportamiento sospechoso|Comportamento sospetto|Comportamento suspeito|Verdacht gedrag|Podejrzane zachowanie|Подозрительное поведение|سلوك مشبوه|Şüpheli davranış|可疑行为|不審な動作|의심스러운 동작
+Fichier inconnu|Unknown file|Unbekannte Datei|Archivo desconocido|File sconosciuto|Ficheiro desconhecido|Onbekend bestand|Nieznany plik|Неизвестный файл|ملف غير معروف|Bilinmeyen dosya|未知文件|不明なファイル|알 수 없는 파일
+Sain|Clean|Sauber|Limpio|Pulito|Limpo|Schoon|Czysty|Безопасно|سليم|Temiz|安全|安全|정상
+Protection|Protection|Schutz|Protección|Protezione|Proteção|Bescherming|Ochrona|Защита|الحماية|Koruma|保护|保護|보호
+Apparence|Appearance|Aussehen|Apariencia|Aspetto|Aspeto|Uiterlijk|Wygląd|Внешний вид|المظهر|Görünüm|外观|外観|모양
+Notifications|Notifications|Benachrichtigungen|Notificaciones|Notifiche|Notificações|Meldingen|Powiadomienia|Уведомления|الإشعارات|Bildirimler|通知|通知|알림 설정
+Langue|Language|Sprache|Idioma|Lingua|Idioma|Taal|Język|Язык|اللغة|Dil|语言|言語|언어
+Langue changée|Language changed|Sprache geändert|Idioma cambiado|Lingua cambiata|Idioma alterado|Taal gewijzigd|Zmieniono język|Язык изменён|تم تغيير اللغة|Dil değişti|语言已更改|言語を変更しました|언어가 변경됨
+Mode jeu|Game mode|Spielmodus|Modo juego|Modalità gioco|Modo de jogo|Spelmodus|Tryb gry|Игровой режим|وضع الألعاب|Oyun modu|游戏模式|ゲームモード|게임 모드
+Mode silencieux|Silent mode|Stiller Modus|Modo silencioso|Modalità silenziosa|Modo silencioso|Stille modus|Tryb cichy|Тихий режим|الوضع الصامت|Sessiz mod|静音模式|サイレント|무음 모드
+Protections avancées|Advanced protection|Erweiterter Schutz|Protección avanzada|Protezione avanzata|Proteção avançada|Geavanceerde bescherming|Ochrona zaawansowana|Расширенная защита|حماية متقدمة|Gelişmiş koruma|高级保护|高度な保護|고급 보호
+Attaques sans fichier|Fileless attacks|Dateilose Angriffe|Ataques sin archivo|Attacchi senza file|Ataques sem ficheiro|Bestandsloze aanvallen|Ataki bezplikowe|Бесфайловые атаки|هجمات بلا ملفات|Dosyasız saldırılar|无文件攻击|ファイルレス攻撃|파일리스 공격
+Hameçonnage|Phishing|Phishing|Phishing|Phishing|Phishing|Phishing|Phishing|Фишинг|تصيّد|Oltalama|钓鱼|フィッシング|피싱
+Pilotes|Drivers|Treiber|Controladores|Driver|Controladores|Stuurprogramma's|Sterowniki|Драйверы|برامج التشغيل|Sürücüler|驱动程序|ドライバー|드라이버
+Pilote|Driver|Treiber|Controlador|Driver|Controlador|Stuurprogramma|Sterownik|Драйвер|برنامج تشغيل|Sürücü|驱动|ドライバー|드라이버
+Automatique|Automatic|Automatisch|Automático|Automatico|Automático|Automatisch|Automatycznie|Автоматически|تلقائي|Otomatik|自动|自動|자동
+Toujours|Always|Immer|Siempre|Sempre|Sempre|Altijd|Zawsze|Всегда|دائمًا|Her zaman|始终|常に|항상
+Jamais|Never|Nie|Nunca|Mai|Nunca|Nooit|Nigdy|Никогда|أبدًا|Asla|从不|しない|안 함
+jamais|never|nie|nunca|mai|nunca|nooit|nigdy|никогда|أبدًا|asla|从未|なし|없음
+à l'instant|just now|gerade eben|ahora mismo|adesso|agora mesmo|zojuist|przed chwilą|только что|الآن|şimdi|刚刚|たった今|방금
+il y a|ago:|vor|hace|fa:|há|geleden:|temu:|назад:|منذ|önce:|前:|前:|전:
+aujourd'hui|today|heute|hoy|oggi|hoje|vandaag|dziś|сегодня|اليوم|bugün|今天|今日|오늘
+oui|yes|ja|sí|sì|sim|ja|tak|да|نعم|evet|是|はい|예
+Temps réel|Real time|Echtzeit|Tiempo real|Tempo reale|Tempo real|Realtime|Czas rzeczywisty|Реальное время|الوقت الحقيقي|Gerçek zamanlı|实时|リアルタイム|실시간
+Surveillance|Monitoring|Überwachung|Vigilancia|Sorveglianza|Vigilância|Bewaking|Monitorowanie|Наблюдение|المراقبة|İzleme|监控|監視|감시
+Réponse|Response|Reaktion|Respuesta|Risposta|Resposta|Reactie|Reakcja|Реакция|الاستجابة|Yanıt|响应|対応|대응
+Comportement|Behavior|Verhalten|Comportamiento|Comportamento|Comportamento|Gedrag|Zachowanie|Поведение|السلوك|Davranış|行为|動作|동작
+Anti-rançongiciel|Anti-ransomware|Anti-Ransomware|Antirransomware|Anti-ransomware|Antirransomware|Anti-ransomware|Ochrona przed ransomware|Защита от шифровальщиков|مكافحة الفدية|Fidye yazılımı koruması|防勒索|ランサム対策|랜섬웨어 방지
+Analyse au lancement|Scan at launch|Scan beim Start|Análisis al iniciar|Scansione all'avvio|Análise ao iniciar|Scan bij starten|Skan przy uruchomieniu|Проверка при запуске|فحص عند التشغيل|Açılışta tarama|启动时扫描|起動時スキャン|실행 시 검사
+Fichiers de mots de passe|Password files|Passwortdateien|Archivos de contraseñas|File di password|Ficheiros de palavras-passe|Wachtwoordbestanden|Pliki haseł|Файлы паролей|ملفات كلمات السر|Parola dosyaları|密码文件|パスワードファイル|비밀번호 파일
+Démarrages automatiques|Auto-start items|Autostart|Inicio automático|Avvio automatico|Arranque automático|Automatisch starten|Autostart|Автозапуск|التشغيل التلقائي|Otomatik başlatma|自启动项|自動起動|자동 시작
+Démarrages|Startup items|Autostart|Inicio|Avvio|Arranque|Opstarten|Autostart|Автозапуск|بدء التشغيل|Başlangıç|启动项|自動起動|시작 항목
+Démarrage|Startup|Autostart|Inicio|Avvio|Arranque|Opstarten|Autostart|Автозапуск|بدء التشغيل|Başlangıç|启动|起動|시작
+Webcam et micro|Webcam and microphone|Webcam und Mikrofon|Cámara y micrófono|Webcam e microfono|Câmara e microfone|Webcam en microfoon|Kamera i mikrofon|Камера и микрофон|الكاميرا والميكروفون|Kamera ve mikrofon|摄像头和麦克风|カメラとマイク|웹캠과 마이크
+Clés USB|USB drives|USB-Sticks|Memorias USB|Chiavette USB|Pens USB|USB-sticks|Pamięci USB|USB-накопители|وحدات USB|USB bellekler|U 盘|USBメモリ|USB 드라이브
+Fichiers|Files|Dateien|Archivos|File|Ficheiros|Bestanden|Pliki|Файлы|الملفات|Dosyalar|文件|ファイル|파일
+Fichier|File|Datei|Archivo|File|Ficheiro|Bestand|Plik|Файл|ملف|Dosya|文件|ファイル|파일
+Système|System|System|Sistema|Sistema|Sistema|Systeem|System|Система|النظام|Sistem|系统|システム|시스템
+Contrôle|Check|Prüfung|Control|Controllo|Verificação|Controle|Kontrola|Проверка|فحص|Denetim|检查|点検|점검
+IA locale|Local AI|Lokale KI|IA local|IA locale|IA local|Lokale AI|Lokalna AI|Локальный ИИ|ذكاء اصطناعي محلي|Yerel yapay zekâ|本地 AI|ローカルAI|로컬 AI
+Intégrité|Integrity|Integrität|Integridad|Integrità|Integridade|Integriteit|Integralność|Целостность|السلامة|Bütünlük|完整性|整合性|무결성
+Second avis (AMSI)|Second opinion (AMSI)|Zweitmeinung (AMSI)|Segunda opinión (AMSI)|Secondo parere (AMSI)|Segunda opinião (AMSI)|Tweede mening (AMSI)|Druga opinia (AMSI)|Второе мнение (AMSI)|رأي ثانٍ (AMSI)|İkinci görüş (AMSI)|第二意见 (AMSI)|セカンドオピニオン (AMSI)|2차 의견 (AMSI)
+Menaces|Threats|Bedrohungen|Amenazas|Minacce|Ameaças|Dreigingen|Zagrożenia|Угрозы|التهديدات|Tehditler|威胁|脅威|위협
+Menaces détectées|Threats found|Gefundene Bedrohungen|Amenazas detectadas|Minacce rilevate|Ameaças detetadas|Gevonden dreigingen|Wykryte zagrożenia|Найдено угроз|تهديدات مكتشفة|Bulunan tehditler|发现的威胁|検出された脅威|발견된 위협
+Fichiers analysés|Files scanned|Geprüfte Dateien|Archivos analizados|File analizzati|Ficheiros analisados|Gescande bestanden|Przeskanowane pliki|Проверено файлов|ملفات مفحوصة|Taranan dosyalar|已扫描文件|スキャン済み|검사한 파일
+Programmes surveillés|Programs watched|Überwachte Programme|Programas vigilados|Programmi sorvegliati|Programas vigiados|Bewaakte programma's|Monitorowane programy|Под наблюдением|برامج مراقبة|İzlenen programlar|受监控程序|監視中|감시 중인 프로그램
+Connexions suspectes|Suspicious connections|Verdächtige Verbindungen|Conexiones sospechosas|Connessioni sospette|Ligações suspeitas|Verdachte verbindingen|Podejrzane połączenia|Подозрительные соединения|اتصالات مشبوهة|Şüpheli bağlantılar|可疑连接|不審な接続|의심스러운 연결
+Dernière analyse|Last scan|Letzter Scan|Último análisis|Ultima scansione|Última análise|Laatste scan|Ostatni skan|Последняя проверка|آخر فحص|Son tarama|上次扫描|前回のスキャン|마지막 검사
+Processeur|Processor|Prozessor|Procesador|Processore|Processador|Processor|Procesor|Процессор|المعالج|İşlemci|处理器|プロセッサ|프로세서
+Mémoire|Memory|Speicher|Memoria|Memoria|Memória|Geheugen|Pamięć|Память|الذاكرة|Bellek|内存|メモリ|메모리
+Carte graphique|Graphics card|Grafikkarte|Tarjeta gráfica|Scheda grafica|Placa gráfica|Videokaart|Karta graficzna|Видеокарта|بطاقة الرسوم|Ekran kartı|显卡|グラフィックカード|그래픽 카드
+Mémoire vidéo|Video memory|Grafikspeicher|Memoria de vídeo|Memoria video|Memória de vídeo|Videogeheugen|Pamięć wideo|Видеопамять|ذاكرة الفيديو|Video belleği|显存|ビデオメモリ|비디오 메모리
+Modules|Modules|Module|Módulos|Moduli|Módulos|Modules|Moduły|Модули|الوحدات|Modüller|模块|モジュール|모듈
+Graphiques|Charts|Diagramme|Gráficos|Grafici|Gráficos|Grafieken|Wykresy|Графики|الرسوم|Grafikler|图表|グラフ|차트
+Alertes récentes|Recent alerts|Neueste Warnungen|Alertas recientes|Avvisi recenti|Alertas recentes|Recente meldingen|Ostatnie alerty|Недавние оповещения|أحدث التنبيهات|Son uyarılar|最近警报|最近のアラート|최근 알림
+Rapide|Quick|Schnell|Rápido|Rapida|Rápida|Snel|Szybkie|Быстрая|سريع|Hızlı|快速|クイック|빠른 검사
+Complète|Full|Vollständig|Completo|Completa|Completa|Volledig|Pełne|Полная|كامل|Tam|全面|フル|전체 검사
+Dossier|Folder|Ordner|Carpeta|Cartella|Pasta|Map|Folder|Папка|مجلد|Klasör|文件夹|フォルダー|폴더
+Approfondie|Deep|Gründlich|Profundo|Approfondita|Profunda|Grondig|Dogłębne|Глубокая|عميق|Derin|深度|詳細|정밀 검사
+Rootkit et mémoire|Rootkit and memory|Rootkit und Speicher|Rootkit y memoria|Rootkit e memoria|Rootkit e memória|Rootkit en geheugen|Rootkit i pamięć|Руткиты и память|الجذور الخفية والذاكرة|Rootkit ve bellek|Rootkit 与内存|ルートキットとメモリ|루트킷과 메모리
+Lancer|Start|Starten|Iniciar|Avvia|Iniciar|Starten|Uruchom|Запустить|ابدأ|Başlat|开始|開始|시작
+Lancer le contrôle|Start the check|Prüfung starten|Iniciar revisión|Avvia il controllo|Iniciar verificação|Controle starten|Uruchom kontrolę|Начать проверку|ابدأ الفحص|Denetimi başlat|开始检查|点検を開始|점검 시작
+Arrêter|Stop|Stoppen|Detener|Ferma|Parar|Stoppen|Zatrzymaj|Остановить|إيقاف|Durdur|停止|停止|중지
+Choisir…|Choose…|Auswählen…|Elegir…|Scegli…|Escolher…|Kiezen…|Wybierz…|Выбрать…|اختر…|Seç…|选择…|選択…|선택…
+Fermer|Close|Schließen|Cerrar|Chiudi|Fechar|Sluiten|Zamknij|Закрыть|إغلاق|Kapat|关闭|閉じる|닫기
+Annuler|Cancel|Abbrechen|Cancelar|Annulla|Cancelar|Annuleren|Anuluj|Отмена|إلغاء|İptal|取消|キャンセル|취소
+Continuer|Continue|Weiter|Continuar|Continua|Continuar|Doorgaan|Dalej|Продолжить|متابعة|Devam|继续|続行|계속
+Enregistrer|Save|Speichern|Guardar|Salva|Guardar|Opslaan|Zapisz|Сохранить|حفظ|Kaydet|保存|保存|저장
+Enregistré|Saved|Gespeichert|Guardado|Salvato|Guardado|Opgeslagen|Zapisano|Сохранено|تم الحفظ|Kaydedildi|已保存|保存しました|저장됨
+Retirer|Remove|Entfernen|Quitar|Rimuovi|Remover|Verwijderen|Usuń|Убрать|إزالة|Kaldır|移除|削除|제거
+Détails|Details|Details|Detalles|Dettagli|Detalhes|Details|Szczegóły|Подробности|تفاصيل|Ayrıntılar|详情|詳細|자세히
+Détail|Detail|Detail|Detalle|Dettaglio|Detalhe|Detail|Szczegół|Подробность|تفصيل|Ayrıntı|详情|詳細|상세
+Chercher|Search|Suchen|Buscar|Cerca|Procurar|Zoeken|Szukaj|Найти|بحث|Ara|搜索|検索|검색
+Rechercher…|Search…|Suchen…|Buscar…|Cerca…|Procurar…|Zoeken…|Szukaj…|Поиск…|بحث…|Ara…|搜索…|検索…|검색…
+Demander|Ask|Fragen|Preguntar|Chiedi|Perguntar|Vragen|Zapytaj|Спросить|اسأل|Sor|提问|質問|질문
+Activé|On|Aktiviert|Activado|Attivato|Ativado|Aan|Włączono|Включено|مفعّل|Açık|已开启|オン|켜짐
+Désactivé|Off|Deaktiviert|Desactivado|Disattivato|Desativado|Uit|Wyłączono|Отключено|معطّل|Kapalı|已关闭|オフ|꺼짐
+Date|Date|Datum|Fecha|Data|Data|Datum|Data|Дата|التاريخ|Tarih|日期|日付|날짜
+Type|Type|Typ|Tipo|Tipo|Tipo|Type|Typ|Тип|النوع|Tür|类型|種類|유형
+Programme|Program|Programm|Programa|Programma|Programa|Programma|Program|Программа|برنامج|Program|程序|プログラム|프로그램
+Éditeur|Publisher|Herausgeber|Editor|Editore|Editor|Uitgever|Wydawca|Издатель|الناشر|Yayıncı|发布者|発行元|게시자
+Emplacement|Location|Speicherort|Ubicación|Percorso|Localização|Locatie|Lokalizacja|Расположение|الموقع|Konum|位置|場所|위치
+Risque|Risk|Risiko|Riesgo|Rischio|Risco|Risico|Ryzyko|Риск|الخطر|Risk|风险|リスク|위험도
+État|State|Status|Estado|Stato|Estado|Status|Stan|Состояние|الحالة|Durum|状态|状態|상태
+Envoyé|Sent|Gesendet|Enviado|Inviato|Enviado|Verzonden|Wysłano|Отправлено|مُرسل|Gönderilen|已发送|送信|보냄
+Reçu|Received|Empfangen|Recibido|Ricevuto|Recebido|Ontvangen|Odebrano|Получено|مُستلم|Alınan|已接收|受信|받음
+Adresse|Address|Adresse|Dirección|Indirizzo|Endereço|Adres|Adres|Адрес|العنوان|Adres|地址|アドレス|주소
+Pays|Country|Land|País|Paese|País|Land|Kraj|Страна|البلد|Ülke|国家|国|국가
+pays|countries|Länder|países|paesi|países|landen|kraje|стран|بلدان|ülke|个国家|か国|개국
+Ping|Ping|Ping|Ping|Ping|Ping|Ping|Ping|Пинг|زمن الاستجابة|Ping|延迟|Ping|핑
+Fournisseur|Provider|Anbieter|Proveedor|Fornitore|Fornecedor|Provider|Dostawca|Провайдер|المزوّد|Sağlayıcı|提供商|プロバイダー|제공업체
+Site|Site|Website|Sitio|Sito|Site|Site|Strona|Сайт|الموقع|Site|网站|サイト|사이트
+Position|Position|Position|Posición|Posizione|Posição|Positie|Pozycja|Координаты|الإحداثيات|Konum|坐标|位置|위치
+Fuseau horaire|Time zone|Zeitzone|Zona horaria|Fuso orario|Fuso horário|Tijdzone|Strefa czasowa|Часовой пояс|المنطقة الزمنية|Saat dilimi|时区|タイムゾーン|시간대
+Les machines que ton PC contacte en ce moment.|The machines your PC is talking to right now.|Die Rechner, mit denen dein PC gerade spricht.|Las máquinas que tu PC contacta ahora.|Le macchine che il tuo PC contatta ora.|As máquinas que o seu PC contacta agora.|De machines waarmee je pc nu praat.|Maszyny, z którymi łączy się teraz komputer.|Машины, с которыми сейчас связан ваш ПК.|الأجهزة التي يتصل بها حاسوبك الآن.|Bilgisayarının şu an iletişim kurduğu makineler.|您的电脑当前联系的机器。|PCが今通信している相手です。|지금 PC가 통신하는 컴퓨터입니다.
+adresses contactées|addresses contacted|kontaktierte Adressen|direcciones contactadas|indirizzi contattati|endereços contactados|gecontacteerde adressen|adresów|адресов|عناوين|adres|个地址|件のアドレス|개 주소
+Trouver le fournisseur|Find the provider|Anbieter finden|Buscar proveedor|Trova il fornitore|Encontrar fornecedor|Provider zoeken|Znajdź dostawcę|Найти провайдера|اعثر على المزوّد|Sağlayıcıyı bul|查找提供商|プロバイダーを調べる|제공업체 찾기
+Bloquer l'adresse|Block the address|Adresse sperren|Bloquear dirección|Blocca l'indirizzo|Bloquear endereço|Adres blokkeren|Zablokuj adres|Заблокировать адрес|حظر العنوان|Adresi engelle|阻止该地址|アドレスをブロック|주소 차단
+Refaire le ping|Ping again|Erneut pingen|Repetir ping|Ripeti ping|Repetir ping|Opnieuw pingen|Ping ponownie|Повторить пинг|أعد القياس|Yeniden ping at|重新测试|再測定|다시 핑
+Fiche du fichier|File details|Dateidetails|Ficha del archivo|Scheda del file|Ficha do ficheiro|Bestandsdetails|Karta pliku|Сведения о файле|بطاقة الملف|Dosya bilgisi|文件详情|ファイル情報|파일 정보
+Vérifier un fichier|Check a file|Datei prüfen|Comprobar un archivo|Verifica un file|Verificar um ficheiro|Bestand controleren|Sprawdź plik|Проверить файл|فحص ملف|Dosya denetle|检查文件|ファイルを確認|파일 확인
+Bac à sable|Sandbox|Sandbox|Espacio aislado|Sandbox|Caixa de areia|Sandbox|Piaskownica|Песочница|بيئة معزولة|Kum havuzu|沙盒|サンドボックス|샌드박스
+Rapport de sécurité|Security report|Sicherheitsbericht|Informe de seguridad|Rapporto di sicurezza|Relatório de segurança|Beveiligingsrapport|Raport bezpieczeństwa|Отчёт о безопасности|تقرير الأمان|Güvenlik raporu|安全报告|セキュリティレポート|보안 보고서
+Chasse|Hunting|Suche|Caza|Ricerca|Caça|Opsporing|Polowanie|Поиск угроз|المطاردة|Avlanma|搜寻|ハンティング|헌팅
+Réputation|Reputation|Reputation|Reputación|Reputazione|Reputação|Reputatie|Reputacja|Репутация|السمعة|İtibar|信誉|評判|평판
+Historique|History|Verlauf|Historial|Cronologia|Histórico|Geschiedenis|Historia|История|السجل|Geçmiş|历史|履歴|기록
+Catégories|Categories|Kategorien|Categorías|Categorie|Categorias|Categorieën|Kategorie|Категории|الفئات|Kategoriler|类别|カテゴリ|범주
+Sons|Sounds|Töne|Sonidos|Suoni|Sons|Geluiden|Dźwięki|Звуки|الأصوات|Sesler|声音|サウンド|소리
+Son|Sound|Ton|Sonido|Suono|Som|Geluid|Dźwięk|Звук|الصوت|Ses|声音|サウンド|소리
+Info|Info|Info|Info|Info|Info|Info|Info|Инфо|معلومة|Bilgi|信息|情報|정보
+Conseil|Advice|Tipp|Consejo|Consiglio|Conselho|Advies|Porada|Совет|نصيحة|Öneri|建议|助言|권장
+Suspect|Suspicious|Verdächtig|Sospechoso|Sospetto|Suspeito|Verdacht|Podejrzane|Подозрительно|مشبوه|Şüpheli|可疑|不審|의심
+Dangereux|Dangerous|Gefährlich|Peligroso|Pericoloso|Perigoso|Gevaarlijk|Niebezpieczne|Опасно|خطير|Tehlikeli|危险|危険|위험
+À regarder|To review|Zu prüfen|Por revisar|Da vedere|A rever|Te bekijken|Do sprawdzenia|Просмотреть|للمراجعة|İncelenecek|待查看|要確認|확인 필요
+Nouveautés|New|Neu|Novedades|Novità|Novidades|Nieuw|Nowe|Новое|الجديد|Yeni|新增|新規|새 항목
+Tout|All|Alle|Todo|Tutto|Tudo|Alles|Wszystko|Всё|الكل|Tümü|全部|すべて|전체
+Ouvrir VadMull|Open VadMull|VadMull öffnen|Abrir VadMull|Apri VadMull|Abrir VadMull|VadMull openen|Otwórz VadMull|Открыть VadMull|افتح VadMull|VadMull'u aç|打开 VadMull|VadMullを開く|VadMull 열기
+Analyse rapide|Quick scan|Schnellscan|Análisis rápido|Scansione rapida|Análise rápida|Snelle scan|Szybki skan|Быстрая проверка|فحص سريع|Hızlı tarama|快速扫描|クイックスキャン|빠른 검사
+Rien à afficher pour l'instant.|Nothing to show yet.|Noch nichts da.|Nada que mostrar aún.|Ancora niente da mostrare.|Ainda nada para mostrar.|Nog niets te tonen.|Na razie nic.|Пока пусто.|لا شيء بعد.|Henüz bir şey yok.|暂无内容。|まだありません。|아직 없음.
+Accès administrateur|Administrator access|Administratorzugriff|Acceso de administrador|Accesso amministratore|Acesso de administrador|Beheerderstoegang|Dostęp administratora|Доступ администратора|وصول المسؤول|Yönetici erişimi|管理员访问|管理者アクセス|관리자 접근
+Mot de passe|Password|Passwort|Contraseña|Password|Palavra-passe|Wachtwoord|Hasło|Пароль|كلمة السر|Parola|密码|パスワード|비밀번호
+Code à 6 chiffres|6-digit code|6-stelliger Code|Código de 6 cifras|Codice a 6 cifre|Código de 6 dígitos|6-cijferige code|6-cyfrowy kod|Код из 6 цифр|رمز من 6 أرقام|6 haneli kod|6 位验证码|6桁のコード|6자리 코드
+Couper une protection demande le mot de passe et le code.|Turning off a protection needs the password and the code.|Schutz ausschalten braucht Passwort und Code.|Desactivar una protección pide contraseña y código.|Disattivare una protezione richiede password e codice.|Desligar uma proteção pede a palavra-passe e o código.|Bescherming uitzetten vraagt wachtwoord en code.|Wyłączenie ochrony wymaga hasła i kodu.|Чтобы отключить защиту, нужны пароль и код.|إيقاف أي حماية يتطلب كلمة السر والرمز.|Korumayı kapatmak parola ve kod ister.|关闭保护需要密码和验证码。|保護をオフにするにはパスワードとコードが必要です。|보호를 끄려면 비밀번호와 코드가 필요합니다.
+Aucune alerte. Tout est calme.|No alerts. All quiet.|Keine Warnungen. Alles ruhig.|Sin alertas. Todo tranquilo.|Nessun avviso. Tutto tranquillo.|Sem alertas. Tudo calmo.|Geen meldingen. Alles rustig.|Brak alertów. Spokój.|Оповещений нет. Всё спокойно.|لا تنبيهات. كل شيء هادئ.|Uyarı yok. Her şey sakin.|没有警报，一切正常。|アラートなし。問題ありません。|알림 없음. 이상 없음.
+Est-ce que j'ai une backdoor ?|Do I have a backdoor?|Habe ich eine Backdoor?|¿Tengo una puerta trasera?|Ho una backdoor?|Tenho uma backdoor?|Heb ik een backdoor?|Czy mam backdoora?|Есть ли у меня бэкдор?|هل لديّ باب خلفي؟|Arka kapı var mı?|我的电脑有后门吗？|バックドアはある？|백도어가 있나요?
+Qu'est-ce qui remplit ma mémoire ?|What fills my memory?|Was füllt meinen Speicher?|¿Qué llena mi memoria?|Cosa riempie la memoria?|O que enche a minha memória?|Wat vult mijn geheugen?|Co zapełnia pamięć?|Что занимает память?|ما الذي يملأ ذاكرتي؟|Belleğimi ne dolduruyor?|什么占满了内存？|メモリを使っているのは？|무엇이 메모리를 차지하나요?
+Qui envoie des données ?|Who is sending data?|Wer sendet Daten?|¿Quién envía datos?|Chi invia dati?|Quem envia dados?|Wie verstuurt gegevens?|Kto wysyła dane?|Кто отправляет данные?|من يرسل بيانات؟|Kim veri gönderiyor?|谁在发送数据？|データを送っているのは？|누가 데이터를 보내나요?
+Qu'est-ce qui démarre tout seul ?|What starts by itself?
+Qui a utilisé ma webcam ?|Who used my webcam?
+Pourquoi mon PC est lent ?|Why is my PC slow?
+Adresse bloquée|Blocked address
+Adresses bloquées|Blocked addresses
+Adresses IP|IP addresses
+Affichée|Shown
+Ajouter un dossier…|Add a folder…
+Ajouter une langue|Add a language
+Alerte|Alert
+Accès|Access
+Accès administrateur et limites connues.|Administrator access and known limits.
+Actif|Active
+Action faite|Action taken
+Activer les animations|Turn on animations
+À traiter|To handle
+À vérifier|To check
+Alertes, incidents et contrôle du PC des 30 derniers jours, dans un fichier texte sur ton PC.|Alerts, incidents and PC check from the last 30 days, in a text file on your PC.
+Analyse au branchement|Scanned when plugged in
+Analyse quand le PC est inactif|Scan when the PC is idle
+Analyse rapide chaque jour|Quick scan every day
+Analyses en parallèle|Parallel scans
+Animations|Animations
+Antivirus principal officiel|Official main antivirus
+Après 10 minutes sans toucher au PC, une fois par jour|After 10 minutes without touching the PC, once a day
+Arrêt|Stop
+Arrêter le moteur|Stop the engine
+Arrêter…|Stop…
+Astérisque|Asterisk
+Aucune proposition en attente.|No pending proposal.
+Aussi les éléments suspects|Suspicious items too
+Autoriser ce fichier|Allow this file
+Autoriser l'éditeur|Allow the publisher
+Avec le pare-feu Windows, d'après ta liste|With Windows Firewall, from your list
+Base de millions de signatures|Database of millions of signatures
+base locale du|local database from
+Bip|Beep
+Blocage dans le noyau avant l'exécution|Blocking in the kernel before execution
+Bloquer les adresses dangereuses|Block dangerous addresses
+Catégorie|Category
+Ce qu'elle cherche|What it looks for
+Centre de sécurité Windows|Windows Security Center
+Certificat|Certificate
+Chaîne|Chain
+Chaque ligne est scellée avec la précédente : une modification se voit.|Each line is sealed with the previous one: any change shows.
+Charge réelle du PC. La température du processeur demande un pilote signé : VadMull ne l'affiche pas.|Real PC load. Processor temperature needs a signed driver, so VadMull does not show it.
+Choisir un fichier…|Choose a file…
+Choisir un PNG…|Choose a PNG…
+Choisir un programme…|Choose a program…
+Choisis un dossier précis.|Pick one folder.
+Choisis un programme|Choose a program
+Clique sur un point du globe ou sur une ligne.|Click a point on the globe or a row.
+Code perdu|Lost code
+Commande|Command
+Configurer (droits administrateur)|Set up (administrator rights)
+Configurer la double authentification|Set up two-factor authentication
+Connexions|Connections
+Connexions, paquets, appels réguliers|Connections, packets, regular calls
+Constat|Finding
+Contenu|Content
+Contenu de l'accueil|Home content
+Contrôle en cours|Check running
+Contrôle lancé|Check started
+Copier l'empreinte|Copy the fingerprint
+Créé|Created
+Débloquer|Unblock
+Début|Start
+Décision|Decision
+Décisions passées|Past decisions
+Demande à ton serveur DNS le nom de chaque adresse|Asks your DNS server for the name of each address
+Demande l'adhésion au programme MVI de Microsoft et une certification.|Needs Microsoft's MVI program and a certification.
+Demande un certificat spécial de Microsoft. À la place : droits restreints, redémarrage automatique, contrôle d'intégrité.|Needs a special Microsoft certificate. Instead: restricted rights, automatic restart, integrity check.
+Demande un pilote signé par Microsoft. À la place : le programme est mis en pause dès sa naissance, puis analysé. Il peut avoir tourné quelques millièmes de seconde.|Needs a driver signed by Microsoft. Instead: the program is paused at birth, then scanned. It may have run for a few milliseconds.
+Depuis|Since
+Dernier|Last
+Dernier contrôle|Last check
+Dernières 24 h|Last 24 h
+Détournements|Hooks
+DLL chargées|Loaded DLLs
+Dossier d'origine|Original folder
+Dossier ou fichier ignoré|Ignored folder or file
+Double authentification|Two-factor authentication
+Double-clique sur une alerte pour voir les raisons et décider.|Double-click an alert to see why and decide.
+Durée|Duration
+Écran de démarrage animé|Animated splash screen
+Éditeur autorisé|Allowed publisher
+Éditeurs autorisés|Allowed publishers
+Effacer l'historique|Clear history
+Émis par|Issued by
+Empreinte|Fingerprint
+En cours|Running
+En quarantaine|In quarantine
+Enlever|Remove
+Enregistrer le rapport…|Save the report…
+Envoie chaque adresse contactée au registre officiel (ARIN, RIPE…) pour connaître son fournisseur|Sends each contacted address to the official registry (ARIN, RIPE…) to learn its provider
+Envoie un ping aux machines que ton PC contacte déjà|Pings the machines your PC already talks to
+Événement|Event
+Exclamation|Exclamation
+Exclusions|Exclusions
+Exporte le modèle, traduis la colonne de droite, puis importe le fichier.|Export the template, translate the right side, then import the file.
+Exporter le modèle…|Export the template…
+Exporter…|Export…
+Extensions de navigateur|Browser extensions
+Famille|Family
+Faux positifs confirmés|Confirmed false positives
+Fichier de confiance|Trusted file
+Fichiers créés, modifiés, téléchargés ou lancés|Files created, changed, downloaded or launched
+Fin|End
+Fond d'écran|Wallpaper
+Fondu|Fade
+Fournisseur automatique|Automatic provider
+Garder le journal|Keep the log
+Garder l'historique|Keep history
+Garder l'historique réseau|Keep network history
+Heure de l'analyse|Scan time
+Importer des empreintes…|Import fingerprints…
+Importer des sites dangereux…|Import dangerous sites…
+Importer une base de localisation…|Import a location database…
+Importer une langue…|Import a language…
+Importer une liste d'adresses dangereuses…|Import a list of dangerous addresses…
+Impossible depuis Windows. Utilise aussi le scan hors ligne de Microsoft Defender.|Impossible from inside Windows. Also use Microsoft Defender's offline scan.
+Incident|Incident
+Installer une mise à jour signée…|Install a signed update…
+Interroge le moteur antivirus de Windows, sur ce PC. Selon tes réglages, Defender peut envoyer des échantillons à Microsoft|Asks the Windows antivirus engine on this PC. Depending on your settings, Defender may send samples to Microsoft
+Isoler le programme choisi|Isolate the selected program
+Isoler les menaces confirmées|Isolate confirmed threats
+Isolés|Isolated
+jamais lancé depuis VadMull 2|never launched since VadMull 2
+Jamais un fichier de Windows|Never a Windows file
+Je réponds avec les vraies données de ce PC. Je ne peux rien lancer, ni rien couper.|I answer with real data from this PC. I cannot launch or turn off anything.
+La position est celle du réseau, au mieux la ville. Personne ne peut connaître l'adresse exacte d'une machine à partir de son IP.|The position is the network's, at best the city. Nobody can know a machine's exact address from its IP.
+La protection s'arrête jusqu'au prochain démarrage de Windows.|Protection stops until the next Windows start.
+Lancé|Launched
+Lancé par|Launched by
+Lance une copie d'un programme sans Internet et sans accès à tes fichiers. Beaucoup de programmes refusent d'y démarrer. Ce n'est pas une machine virtuelle : n'y lance pas un vrai virus.|Runs a copy of a program without Internet or access to your files. Many programs refuse to start there. It is not a virtual machine: do not run a real virus in it.
+Latérale|Sideways
+Le pourcentage indique la part traduite. Le reste s'affiche en anglais, et les détails techniques du moteur en français.|The percentage is the translated share. The rest shows in English, and the engine's technical details in French.
+Le programme attend ta décision|The program waits for your decision
+Les alertes liées entre elles sont réunies en un seul incident. La chasse cherche dans tout ce que VadMull a vu.|Linked alerts are grouped into one incident. Hunting searches everything VadMull has seen.
+Les fichiers ici sont chiffrés : ils ne peuvent plus s'exécuter.|Files here are encrypted: they can no longer run.
+L'IA tourne sur ce PC, sans Internet. Elle donne un avis : elle ne peut ni couper la protection, ni lancer de programme, ni déclarer seule une menace.|The AI runs on this PC, offline. It gives an opinion: it cannot turn off protection, launch programs or declare a threat alone.
+Listes et bases|Lists and databases
+Même en mode silencieux|Even in silent mode
+Mémoire (VadMull)|Memory (VadMull)
+Message|Message
+Met en pause un programme inconnu le temps de l'analyser|Pauses an unknown program while scanning it
+Mettre en pause les menaces probables|Pause probable threats
+Mode jeu actif : les analyses ralentissent, la protection reste complète.|Game mode on: scans slow down, protection stays full.
+Mode jeu inactif.|Game mode off.
+Modèle|Model
+Modèle de langage local (option)|Local language model (optional)
+Modèles|Models
+Modifié|Modified
+Montée|Rise
+N°|No.
+Navigateurs|Browsers
+Niveau|Level
+Nom|Name
+Nom du site|Site name
+Nom inverse|Reverse name
+Nom inverse automatique|Automatic reverse name
+non signé|not signed
+non, d'après les listes de ce PC|no, according to this PC's lists
+Notification Windows pour les menaces|Windows notification for threats
+Nouveau|New
+Numéro|Number
+Opacité des panneaux|Panel opacity
+Origine|Origin
+Ouvrir|Open
+Ouvrir la page|Open the page
+Ouvrir le dossier|Open the folder
+Ouvrir les services Windows|Open Windows services
+Paquets|Packets
+Paquets envoyés|Packets sent
+Paquets reçus|Packets received
+Pas disponible dans cette version|Not available in this version
+Pas encore demandé|Not asked yet
+Pas encore lancé. Compte une à deux minutes.|Not run yet. Allow one to two minutes.
+PC entier|Whole PC
+Performances et conservation|Performance and retention
+Périphérique|Device
+Périphériques|Devices
+Ping automatique|Automatic ping
+Plus aucune notification. La protection continue|No more notifications. Protection continues
+Plus gros consommateurs de mémoire|Biggest memory users
+Points|Points
+Port|Port
+Ports|Ports
+Processeur (VadMull)|Processor (VadMull)
+Processeur maximum d'une analyse|Maximum processor for a scan
+Processeur, 2 dernières minutes|Processor, last 2 minutes
+Processus protégé (PPL) et démarrage anticipé (ELAM)|Protected process (PPL) and early launch (ELAM)
+Produit|Product
+Programme isolé|Isolated program
+Programmes cachés, code injecté, pilotes.|Hidden programs, injected code, drivers.
+Programmes ouverts, démarrages, téléchargements.|Open programs, startup items, downloads.
+Propositions à valider|Proposals to approve
+Qui envoie quoi, et vers où.|Who sends what, and where.
+Quoi|What
+Raison|Reason
+Ralentit les analyses pendant un jeu. La protection en temps réel reste entière.|Slows scans during a game. Real-time protection stays full.
+Réentraîner sur ce PC|Retrain on this PC
+Reformule les alertes avec un modèle déjà installé sur ce PC (Ollama). Adresse limitée à 127.0.0.1.|Rewords alerts with a model already installed on this PC (Ollama). Address limited to 127.0.0.1.
+Regarde les scripts que Windows va exécuter en mémoire|Looks at scripts Windows is about to run in memory
+Registre, services, tâches, pilotes|Registry, services, tasks, drivers
+Règle|Rule
+Règles actives|Active rules
+Repère les modifications de fichiers en masse|Spots mass file changes
+Repère les voleurs de mots de passe et de sessions|Spots password and session stealers
+Réseau, 2 dernières minutes|Network, last 2 minutes
+Réservé|Reserved
+Restaurer…|Restore…
+Résultat|Result
+résultats repris du cache|results from cache
+Rétablir|Restore
+Rétablir maintenant|Restore now
+Retirer la confiance|Remove trust
+Revenir : décisions|Go back: decisions
+Revenir : programmes sains|Go back: clean programs
+Revenir aux règles précédentes|Go back to previous rules
+Révoqué|Revoked
+Rien d'anormal dans ce fichier.|Nothing unusual in this file.
+Rootkit|Rootkit
+Score de risque pour chaque programme|Risk score for each program
+Scripts|Scripts
+Services|Services
+Services, pilotes, tâches, DLL, extensions, réglages de Windows, réseau, journaux et failles. Un constat « suspect » n'est pas une preuve.|Services, drivers, tasks, DLLs, extensions, Windows settings, network, logs and weaknesses. A "suspicious" finding is not proof.
+Signale les sites qui imitent une marque. Un navigateur en DNS chiffré cache ses sites à VadMull|Flags sites that imitate a brand. A browser with encrypted DNS hides its sites from VadMull
+Signale un pilote non signé ou connu pour être détourné|Flags an unsigned driver or one known to be abused
+Signature|Signature
+Signature, certificat, éditeur, empreinte SHA-256, réputation sur ce PC.|Signature, certificate, publisher, SHA-256 fingerprint, reputation on this PC.
+Signatures et règles|Signatures and rules
+Silence pendant un jeu|Silence during a game
+Sites|Sites
+Sites dangereux : un nom par ligne (format hosts accepté). Base de localisation : fichier .mmdb.|Dangerous sites: one name per line (hosts format accepted). Location database: .mmdb file.
+Superpositions|Overlays
+Supprimer définitivement…|Delete forever…
+Tâches planifiées|Scheduled tasks
+Taille|Size
+Taille lue par fichier|Size read per file
+Ton mot de passe et le code de ton application d'authentification. L'accès dure 5 minutes.|Your password and the code from your authenticator app. Access lasts 5 minutes.
+Toujours montrer les menaces graves|Always show serious threats
+Tous les disques. Peut durer longtemps.|All drives. Can take a long time.
+Tout ce qui tourne, avec la mémoire vraiment réservée (« Réservé »), que le Gestionnaire des tâches cache.|Everything running, with the memory truly reserved ("Reserved"), which Task Manager hides.
+Tout marquer comme vu (sauf menaces)|Mark all as seen (except threats)
+Tout reste sur ce PC. Avec un modèle Ollama installé, la réponse est aussi reformulée (Réglages).|Everything stays on this PC. With an Ollama model installed, the answer is also reworded (Settings).
+Tout Windows : services, DLL, extensions, failles.|All of Windows: services, DLLs, extensions, weaknesses.
+Toutes|All
+Travail de VadMull|VadMull's own work
+Utilisé|Used
+Utiliser le modèle local|Use the local model
+VadMull a ses règles, tes listes importées et le second avis du moteur Windows (AMSI).|VadMull has its rules, your imported lists and the Windows engine's second opinion (AMSI).
+VadMull marche à côté de Microsoft Defender et ne le coupe pas. Être inscrit comme antivirus principal demande un accord avec Microsoft.|VadMull works next to Microsoft Defender and does not turn it off. Being registered as main antivirus needs an agreement with Microsoft.
+VadMull ne regarde plus ces endroits. Un malware adore s'y cacher : utilise-les le moins possible.|VadMull no longer looks there. Malware loves hiding in such places: use them as little as possible.
+Valable|Valid
+Vérifie ton PC à la demande. La surveillance en temps réel continue pendant ce temps.|Checks your PC on demand. Real-time monitoring continues meanwhile.
+Vérifier le journal|Check the log
+Vérifier, essayer sans risque, importer et exporter.|Check, try safely, import and export.
+Vers|To
+Version|Version
+Versions des règles|Rule versions
+Visibilité du fond|Wallpaper visibility
+Vitesse|Speed
+Voir un rootkit dans le noyau ou le BIOS|Seeing a rootkit in the kernel or BIOS
+Vu la 1re fois|First seen
+Vu le|Seen on
+Vulnérabilités|Weaknesses
+Webcam et micro : historique officiel de Windows. Windows ne signale pas les accès faits par un pilote, VadMull ne peut donc pas les voir.|Webcam and microphone: official Windows history. Windows does not report access by a driver, so VadMull cannot see it.
+Zoom|Zoom
+1 h|1 h
+24 h|24 h
+7 jours|7 days
+14 jours|14 days
+programme|program
+réseau|network
+dns|dns
+script|script
+démarrage|startup
+périphérique|device
+superposition|overlay
+ouvert|open
+fermé|closed
+menace|threat
+faux positif|false positive
+muette|muted
+modules|modules
+alertes|alerts
+conseils|tips
+suspects|suspicious
+dangereux|dangerous
+Fiche du programme|Program details
+Connexions |Connections
+Envoyé / reçu|Sent / received
+Signaler un abus|Report abuse
+Site demandé|Requested site
+Certains modules ne sont pas actifs. Regarde plus bas.|Some modules are not active. Look below.|Einige Module sind nicht aktiv. Siehe unten.|Algunos módulos no están activos. Mira abajo.|Alcuni moduli non sono attivi. Guarda sotto.|Alguns módulos não estão ativos. Veja abaixo.|Sommige modules zijn niet actief. Kijk hieronder.|Niektóre moduły są nieaktywne. Zobacz niżej.|Некоторые модули не активны. Смотрите ниже.|بعض الوحدات غير مفعّلة. انظر أدناه.|Bazı modüller etkin değil. Aşağıya bak.|部分模块未启用，请看下方。|一部のモジュールが無効です。下を確認してください。|일부 모듈이 꺼져 있습니다. 아래를 보세요.
+La surveillance en temps réel est coupée.|Real-time monitoring is off.|Die Echtzeitüberwachung ist aus.|La vigilancia en tiempo real está desactivada.|La sorveglianza in tempo reale è disattivata.|A vigilância em tempo real está desligada.|Realtime bewaking staat uit.|Monitorowanie w czasie rzeczywistym jest wyłączone.|Наблюдение в реальном времени отключено.|المراقبة الفورية متوقفة.|Gerçek zamanlı izleme kapalı.|实时监控已关闭。|リアルタイム監視はオフです。|실시간 감시가 꺼져 있습니다.
+Moteur arrêté.|Engine stopped.
+Prêt|Ready|Bereit|Listo|Pronto|Pronto|Klaar|Gotowe|Готово|جاهز|Hazır|就绪|準備完了|준비됨
+Aucune analyse depuis le démarrage du moteur.|No scan since the engine started.|Noch kein Scan seit dem Start.|Ningún análisis desde el inicio.|Nessuna scansione dall'avvio.|Nenhuma análise desde o arranque.|Nog geen scan sinds het starten.|Brak skanów od uruchomienia.|Проверок с момента запуска не было.|لا فحص منذ بدء المحرك.|Başlangıçtan beri tarama yok.|启动后尚未扫描。|起動後のスキャンはありません。|시작 후 검사 없음.
+Réflexion…|Thinking…
+Active : mot de passe et code à 6 chiffres.|On: password and 6-digit code.
+Pas encore configurée. Sans elle, aucune action sensible n'est possible.|Not set up yet. Without it, no sensitive action is possible.
+Utile pour installer un logiciel que VadMull gêne. La protection revient toute seule.|Useful to install software that VadMull hinders. Protection comes back by itself.
+Aucune image|No image
+ alerte(s) attendent ta décision.| alert(s) wait for your decision.
+Surveillance active depuis |Monitoring for 
+ élément(s) à vérifier.| item(s) to check.
+ analysés   ·   | scanned   ·   
+ menaces   ·   | threats   ·   
+ suspects   ·   | suspicious   ·   
+ ignorés (fermés ou exclus)| skipped (locked or excluded)
+Vérification…|Checking…
+Clé invalide|Invalid key
+Les deux mots de passe sont différents|The two passwords differ
+Code incorrect. Vérifie l'heure du téléphone.|Wrong code. Check your phone's clock.
+Enregistré.|Saved.
+Base de localisation absente. Page Outils : importer une base .mmdb.|No location database. Tools page: import a .mmdb database.
+Le moteur n'a rien vu d'autre.|The engine saw nothing else.
+Vu par le moteur|Seen by the engine
+Carte NVIDIA non trouvée|NVIDIA card not found
+Ne répond pas au ping|Does not answer ping
+Ping envoyé|Ping sent
+Demande au registre officiel…|Asking the official registry…
+Bloquer cette adresse ?|Block this address?
+Bloquer|Block|Sperren|Bloquear|Blocca|Bloquear|Blokkeren|Zablokuj|Заблокировать|حظر|Engelle|阻止|ブロック|차단
+Analyse lancée|Scan started
+Retiré|Removed
+Déjà en cours|Already running
+programme(s) lancé(s)|program(s) launched
+fichier(s) créé(s)|file(s) created
+Pays inconnu|Unknown country
+Filtrer|Filter
+Applications|Applications|Anwendungen|Aplicaciones|Applicazioni|Aplicações|Toepassingen|Aplikacje|Приложения|التطبيقات|Uygulamalar|应用|アプリ|앱
+Sécurité de Windows|Windows security|Windows-Sicherheit|Seguridad de Windows|Sicurezza di Windows|Segurança do Windows|Windows-beveiliging|Zabezpieczenia Windows|Безопасность Windows|أمان ويندوز|Windows güvenliği|Windows 安全|Windows セキュリティ|Windows 보안
+Mes données|My data|Meine Daten|Mis datos|I miei dati|Os meus dados|Mijn gegevens|Moje dane|Мои данные|بياناتي|Verilerim|我的数据|マイデータ|내 데이터
+Renseignement|Threat intelligence|Bedrohungsdaten|Inteligencia|Intelligence|Informações de ameaças|Dreigingsinformatie|Analiza zagrożeń|Разведка угроз|معلومات التهديدات|Tehdit istihbaratı|威胁情报|脅威インテリジェンス|위협 정보
+Enquêtes|Investigations|Untersuchungen|Investigaciones|Indagini|Investigações|Onderzoeken|Dochodzenia|Расследования|التحقيقات|Soruşturmalar|调查|調査|조사
+Événements|Events|Ereignisse|Eventos|Eventi|Eventos|Gebeurtenissen|Zdarzenia|События|الأحداث|Olaylar kaydı|事件日志|イベント|이벤트
+Sauvegardes|Backups|Sicherungen|Copias de seguridad|Backup|Cópias de segurança|Back-ups|Kopie zapasowe|Резервные копии|النسخ الاحتياطية|Yedekler|备份|バックアップ|백업
+Diagnostic|Diagnostics|Diagnose|Diagnóstico|Diagnostica|Diagnóstico|Diagnose|Diagnostyka|Диагностика|التشخيص|Tanılama|诊断|診断|진단
+Carte du monde|World map|Weltkarte|Mapa del mundo|Mappa del mondo|Mapa-múndi|Wereldkaart|Mapa świata|Карта мира|خريطة العالم|Dünya haritası|世界地图|世界地図|세계 지도
+Installées|Installed|Installiert|Instaladas|Installate|Instaladas|Geïnstalleerd|Zainstalowane|Установленные|المثبتة|Yüklü|已安装|インストール済み|설치됨
+Règles|Rules|Regeln|Reglas|Regole|Regras|Regels|Reguły|Правила|القواعد|Kurallar|规则|ルール|규칙
+Windows|Windows
+Mot de passe et code|Password and code|Passwort und Code|Contraseña y código|Password e codice|Senha e código|Wachtwoord en code|Hasło i kod|Пароль и код|كلمة المرور والرمز|Parola ve kod|密码和验证码|パスワードとコード|비밀번호와 코드
+Développé par|Developed by|Entwickelt von|Desarrollado por|Sviluppato da|Desenvolvido por|Ontwikkeld door|Autor:|Разработчик:|تطوير|Geliştiren:|开发者|開発者|개발자
+Automatique (langue de Windows)|Automatic (Windows language)|Automatisch (Windows-Sprache)|Automático (idioma de Windows)|Automatico (lingua di Windows)|Automático (idioma do Windows)|Automatisch (Windows-taal)|Automatycznie (język Windows)|Автоматически (язык Windows)|تلقائي (لغة Windows)|Otomatik (Windows dili)|自动（Windows 语言）|自動（Windows の言語）|자동 (Windows 언어)
+Moteurs|Engines|Engines|Motores|Motori|Motores|Engines|Silniki|Движки|المحركات|Motorlar|引擎|エンジン|엔진
+VadMull AI|VadMull AI
+Outil de sécurité complémentaire, développé par|Complementary security monitor, developed by|Ergänzendes Sicherheitswerkzeug, entwickelt von|Herramienta de seguridad complementaria, desarrollada por|Strumento di sicurezza complementare, sviluppato da|Ferramenta de segurança complementar, desenvolvida por||||||||
+Il tourne à côté de ton antivirus principal et analyse ce qui se passe vraiment sur ton PC. Aucune donnée collectée, code source ouvert (licence MIT).|It runs next to your main antivirus and analyses what really happens on your PC. No data collected, open source (MIT license).
+Ouvrir la page GitHub|Open the GitHub page|GitHub-Seite öffnen|Abrir la página de GitHub|Apri la pagina GitHub|Abrir a página do GitHub||||||||
+Signaler un problème|Report an issue|Problem melden|Informar de un problema|Segnala un problema|Relatar um problema||||||||
+VadMull est un outil complémentaire : il ne s'inscrit pas comme antivirus et laisse ton antivirus principal actif. Cette liste est celle que Windows affiche.|VadMull is a complementary tool: it does not register as an antivirus and keeps your main antivirus on. This list is exactly what Windows reports.
+VadMull complète ton antivirus principal (Microsoft Defender ou un autre) et ne le coupe jamais.|VadMull complements your main antivirus (Microsoft Defender or another one) and never turns it off.
+Accès administrateur, mode maintenance et Centre de sécurité Windows.|Admin access, maintenance mode and Windows Security Center.
+VadMull voit chaque lecture d'un fichier sensible et met en pause le programme qui insiste.|VadMull sees every read of a sensitive file and pauses a program that keeps going.
+0 caractère(s)|0 character(s)
+0 jour(s)|0 day(s)
+30 jours|30 days
+8 ou plus|8 or more
+À activer dans Sécurité Windows|Turn on in Windows Security
+À corriger|To fix
+À surveiller|To watch
+à valider|to confirm
+absents ou arrêtés|missing or stopped
+Actif (option)|On (optional)
+Actif (par défaut)|On (default)
+Actif ou en évaluation|On or in evaluation
+Actif, version 2.0|On, version 2.0
+Action|Action
+Active|On
+Active (défaut)|On (default)
+Active pour Windows et les programmes 64 bits|On for Windows and 64-bit programs
+Active-la|Turn it on
+Active-le|Turn it on
+Administrateur|Administrator
+Âge des signatures|Signature age
+Analyse approfondie|Deep scan
+Analyse chaque fichier ouvert|Scans every opened file
+Analyse complète de la mémoire|Full memory scan
+Analyse des téléchargements|Download scanning
+Analyser sa mémoire|Scan its memory
+Analyser un fichier avec tous les moteurs|Scan a file with every engine
+Analyses|Scans
+Analyses du modèle|Model analyses
+Analyses en cours|Scans running
+ancien (plus de 4 ans)|old (over 4 years)
+Ancien partage SMBv1|Legacy SMBv1 sharing
+Ancienne authentification réseau (NTLMv1)|Legacy network authentication (NTLMv1)
+Anciennes empreintes de mots de passe (LM) interdites|Legacy password hashes (LM) blocked
+Annuler une correction|Undo a fix
+Antivirus|Antivirus
+App Control (WDAC) pour les programmes|App Control (WDAC) for programs
+Appareil|Device
+Appareils|Devices
+Application|Application
+Apprentissage|Learning
+apprentissages actifs|active learnings
+Approfondi|Deep
+Arbre complet|Full tree
+arrêté|stopped
+ASLR (adresses au hasard)|ASLR (random addresses)
+Attendu|Expected
+attente|waiting
+Attente de connexions|Listening
+Aucune stratégie|No policy
+Autorise seulement les programmes approuvés. Noyau : appliqué|Only allows approved programs. Kernel: enforced
+Autorisés|Allowed
+base|base
+Bloque les appareils branchés qui liraient la mémoire|Blocks plugged-in devices that would read memory
+Bloque les programmes inconnus et non signés avant leur lancement|Blocks unknown, unsigned programs before they start
+Bloque une vieille technique d'exploit|Blocks an old exploit technique
+Bon|Good
+bons|good
+Bureau à distance|Remote Desktop
+Ce PC|This PC
+Chaque nom demandé à Windows est analysé tout de suite : listes dangereuses, imitations de marques, noms générés au hasard. Le contenu des pages n'est jamais lu. Un navigateur en DNS chiffré cache ses sites.|Every name looked up through Windows is checked right away: blocklists, brand look-alikes, randomly generated names. Page content is never read. A browser using encrypted DNS hides its sites.
+Chiffré|Encrypted
+Choisir une image…|Choose an image…
+Classées|Classified
+Collecte Velociraptor|Velociraptor collection
+Compte Administrateur caché|Hidden Administrator account
+Compte invité|Guest account
+Compte sans demande UAC|Account without UAC prompt
+Confiance|Trust
+Connexion automatique|Automatic sign-in
+Contrôle de compte (UAC)|User Account Control (UAC)
+Corrélation des moteurs|Engine correlation
+Corrélations|Correlations
+Coupée|Off
+Coupe-la|Turn it off
+Dangereuse|Dangerous
+Dangereuses|Dangerous
+Date annoncée par le BIOS. Son contenu ne peut pas être vérifié depuis Windows|Date reported by the BIOS. Its content can't be verified from Windows
+Demande administrateur|Needs admin
+Demande les droits du service, ou cette édition de Windows ne l'a pas|Needs the service's rights, or this Windows edition doesn't have it
+Demande sur écran protégé|Asks on the secure desktop
+Demandée|Requested
+Démarrage et matériel|Boot and hardware
+Démarré|Started
+DEP (données non exécutables)|DEP (non-executable data)
+Dernier signe|Last seen
+Dernière|Last
+Dernière activité|Last activity
+Dernière vérification|Last check
+Des signatures vieilles ratent les virus récents|Old signatures miss recent malware
+désactivées|off
+Destination|Destination
+Détections|Detections
+Détections Sigma|Sigma detections
+Disponible|Available
+Disque|Disk
+Dossier surveillé|Watched folder
+Dossiers|Cases
+Droits|Rights
+Économie|Eco
+Éditeur non indiqué|No publisher
+Effet|Effect
+Empêche d'exécuter du code rangé comme des données|Prevents running code stored as data
+Empêche un pilote trafiqué de modifier le noyau|Stops a tampered driver from changing the kernel
+Empêche un programme de cliquer « Oui » à ta place|Stops a program from clicking "Yes" for you
+Empêche un virus de couper Defender|Stops malware from turning Defender off
+Empêche un virus de démarrer avant Windows|Stops malware from starting before Windows
+Empêche un virus de lire les mots de passe de session en mémoire|Stops malware from reading sign-in secrets in memory
+en attente|pending
+En ce moment|Right now
+en continu|continuous
+en cours d'apprentissage : les nouveautés ne comptent pas encore|still learning: new items don't count yet
+En direct|Live
+En marche|Running
+En marche (éditions Entreprise)|Running (Enterprise editions)
+en mémoire vive (45 min)|in memory (45 min)
+entrante|inbound
+Équilibré|Balanced
+Essais des moteurs|Engine self-tests
+État réel|Actual state
+Événements · dossiers|Events · cases
+Événements analysés|Events analysed
+événements importants gardés (30 jours)|important events kept (30 days)
+événements par seconde|events per second
+Fabricant|Manufacturer
+Facultatif|Optional
+Faible|Low
+Fermé si inutilisé|Closed if unused
+Fiche complète|Full report
+Fiche de l'application|App report
+Fichiers vitaux de Windows|Critical Windows files
+Filtre les connexions entrantes|Filters inbound connections
+Fois|Times
+Fond par défaut quand aucune image n'est choisie : la Terre de nuit, villes éclairées, qui tourne lentement (carte graphique).|Default background when no image is set: the Earth at night with city lights, slowly turning (drawn by the GPU).
+Garde une trace des scripts exécutés|Keeps a record of executed scripts
+Gardés en mémoire|Kept in memory
+habitudes apprises|learned habits
+heures résumées|hours summarised
+IA|AI
+Identifiant|ID
+Illisible|Unreadable
+Inactif|Off
+Inactive|Off
+Inconnue|Unknown
+Inconnues|Unknown
+Inhabituelle|Unusual
+Inhabituelles|Unusual
+installé le|installed on
+Installée|Installed
+Installées cette semaine|Installed this week
+Intégrité de la mémoire (HVCI)|Memory integrity (HVCI)
+Intégrité du noyau (signature des pilotes)|Kernel integrity (driver signing)
+Inutilisable|Unusable
+Isolé|Isolated
+Isole les parties sensibles de Windows|Isolates sensitive parts of Windows
+Jeux vidéo|Games
+Journal des scripts PowerShell|PowerShell script logging
+Le noyau refuse les pilotes sans signature valable|The kernel refuses drivers without a valid signature
+Lecture automatique des clés USB|USB AutoPlay
+Les moteurs officiels installés à côté de VadMull, vérifiés à chaque lancement. Un moteur absent est montré absent.|The official engines installed next to VadMull, verified each time they start. A missing engine is shown as missing.
+L'état réel des protections, lu dans Windows à chaque vérification. Rien n'est changé sans ton accord.|The real state of each protection, read from Windows at every check. Nothing is changed without your consent.
+L'IA locale relie ce que voient tous les moteurs, explique et propose. Les blocages restent décidés par les moteurs sûrs, jamais par l'IA seule.|The local AI links what every engine sees, explains and suggests. Blocking stays with the reliable engines, never the AI alone.
+L'IA veille|AI is watching
+libre|free
+Licence|License
+Liste|List
+Liste de pilotes dangereux de Microsoft|Microsoft vulnerable driver blocklist
+Liste des comptes cachée aux inconnus|Account list hidden from strangers
+Longueur minimale du mot de passe Windows|Minimum Windows password length
+Marche|On
+Mémoire graphique de l'IA|AI GPU memory
+Mémoire vive de l'IA|AI memory
+Menaces identifiées|Threats identified
+Messagerie|Messaging
+Mettre en quarantaine|Quarantine
+Minutes|Minutes
+Mise à jour|Update
+Mises à jour|Updates
+Mises à jour cette semaine|Updated this week
+Mises à jour en attente de redémarrage|Updates waiting for a restart
+Mode de performance|Performance mode
+Moins de 2 ans|Under 2 years
+Moins de 4 jours|Under 4 days
+Mot de passe gardé en clair (WDigest)|Password kept in clear text (WDigest)
+Moteur|Engine
+Moteur de Microsoft|Microsoft engine
+moteurs actifs|active engines
+Moteurs d'accord|Engines agreeing
+nom inconnu|unknown name
+Non|No
+non indiqué|not given
+non installé|not installed
+Non lisible|Unreadable
+non lisibles|unreadable
+Normal|Normal
+Normale|Normal
+Normales|Normal
+Note|Note
+Nouvelles|New
+Option de démarrage debug|Boot option debug
+Option de démarrage nointegritychecks|Boot option nointegritychecks
+Option de démarrage testsigning|Boot option testsigning
+Où|Where
+Ouverte|Open
+Ouvertes|Open
+Ouvertes seulement|Open only
+Ouverts|Open
+ouvertures de fichiers invisibles (le moteur n'a pas les droits)|file reads not visible (the engine lacks the rights)
+Par défaut ou renforcées|Default or hardened
+Pare-feu, profil domaine|Firewall, domain profile
+Pare-feu, profil privé|Firewall, private profile
+Pare-feu, profil public|Firewall, public profile
+pas encore vérifiée|not checked yet
+Permet de charger des pilotes non vérifiés|Allows loading unverified drivers
+Permet d'éviter les contrôles antivirus des scripts|Lets scripts dodge antivirus checks
+Planète de nuit animée|Animated night Earth
+plus ancien|older
+Porte d'entrée très attaquée|Heavily attacked entry point
+Pourquoi|Why
+PowerShell 2 (ancien)|PowerShell 2 (legacy)
+Première|First
+prêts à la demande|ready on demand
+Prévient avant un téléchargement peu connu|Warns before a rarely seen download
+Programme autorisé|Allowed program
+Programmes exposés|Exposed programs
+Protection contre les falsifications|Tamper protection
+Protection des mots de passe (LSA)|Password protection (LSA)
+Protection DMA du matériel|Hardware DMA protection
+Protection réseau|Network protection
+Protections|Protections
+Protections absentes|Missing protections
+Protections contre les exploits (réglage global)|Exploit protection (system-wide)
+Protections de Windows|Windows protections
+Puce qui garde les clés de chiffrement|Chip that holds the encryption keys
+Recherche de noms LLMNR|LLMNR name lookup
+Recherche sûre des DLL|Safe DLL search
+Refusée|Refused
+Refusée ou réglage moderne|Refused or modern setting
+Regarde le site du fabricant de ta carte mère|Check your motherboard maker's website
+Réglage conseillé : inventaire toutes les 20 min, journaux Windows toutes les 30 min, IA sur les dossiers suspects.|Recommended: inventory every 20 min, Windows logs every 30 min, AI on suspicious cases.
+Réglage par défaut|Default setting
+Réglages appliqués à tous les programmes|Settings applied to every program
+Réglages risqués|Risky settings
+Réglages Windows par défaut|Windows default settings
+Règle les moteurs de fond et l'IA locale. La protection en temps réel reste la même dans tous les modes. Ton mot de passe est demandé.|Tunes the background engines and the local AI. Real-time protection stays the same in every mode. Your password is required.
+Règle pour les comptes de ce PC|Rule for this PC's accounts
+Relire la liste|Reload the list
+Remarque|Note
+Rend les failles plus dures à utiliser|Makes vulnerabilities harder to exploit
+Repère un programme qui ouvre, copie, efface ou envoie beaucoup de tes fichiers. Seuls les noms sont comptés : le contenu n'est jamais lu.|Spots a program that opens, copies, deletes or uploads lots of your files. Only names are counted: content is never read.
+Réservé aux éditions Entreprise et Éducation|Enterprise and Education editions only
+Résumé|Summary
+Rôle|Role
+S'active dans le BIOS (touche Suppr au démarrage). VadMull ne peut pas le faire|Turned on in the BIOS (Del key at boot). VadMull can't do it for you
+Sans éditeur|No publisher
+Sans lui, tout programme devient administrateur sans demander|Without it, any program becomes admin without asking
+Score|Score
+Serveur non identifié|Unidentified server
+Service|Service
+Signature Microsoft vérifiée fichier par fichier|Microsoft signature checked file by file
+Signature valide (catalogue)|Valid signature (catalog)
+Sites en direct|Live sites
+Sites Internet|Websites
+sortante|outbound
+Source|Source
+Supprimés|Removed
+Surveillance active|Monitoring on
+Surveillance du comportement|Behaviour monitoring
+surveillance légère (jeu ou protégé)|light monitoring (game or protected)
+Tactiques|Tactics
+Ton avis|Your feedback
+Ton avis sur un dossier ne change rien seul : il propose un réglage, que tu valides avec ton mot de passe. Tout se défait d'un clic. L'IA ne peut jamais rendre un fichier « sain » toute seule.|Your feedback on a case changes nothing by itself: it proposes a setting that you confirm with your password. Everything can be undone in one click. The AI can never mark a file "clean" on its own.
+Ton image est gardée à sa taille réelle (4K comprise), sans recompression.|Your image is kept at its real size (4K included), without recompression.
+Tous d'origine|All original
+Tous niveaux|All levels
+Tout ce qui est installé, avec son logo et son histoire. Double-clique pour ouvrir la fiche complète.|Everything installed, with its logo and history. Double-click to open the full report.
+Très faciles à casser|Very easy to crack
+Un mot de passe en clair dans le registre se lit facilement|A clear-text password in the registry is easy to read
+Un programme peut se proposer au branchement|A program can offer to run when plugged in
+Un virus pourrait le lire en mémoire|Malware could read it from memory
+Un voisin de réseau peut se faire passer pour un autre PC|A device on the network can pretend to be another PC
+Utilisateur|User
+Utilisé par le virus WannaCry|Used by the WannaCry worm
+VBS (sécurité par virtualisation)|VBS (virtualization-based security)
+Verdict|Verdict
+Vérifications en ligne|Online lookups
+Vérifié|Verified
+Vérifie d'abord que tes pilotes sont compatibles|Check first that your drivers are compatible
+Vérifiée|Verified
+Vérifiée par le noyau|Verified by the kernel
+Vérifier maintenant|Check now
+Vers clé USB|To USB drive
+Vidéo|Video
+Visuel|Visual
+Voir aussi les dossiers calmes|Also show quiet cases
+Wi-Fi, DNS, Bluetooth|Wi-Fi, DNS, Bluetooth
+Windows doit demander avant de donner tous les droits|Windows should ask before granting full rights
+Windows refuse les pilotes connus pour être détournés|Windows refuses drivers known to be abused
+Voir les alertes|See alerts
+Aujourd'hui|Today
+Ouvert|Open
+prêt|ready
+actif|on
+Fermé|Closed
+à corriger|to fix
+empreinte|hash
+dossiers|cases
+L'IA démarre|AI is starting
+Sens|Direction
+Grave|Severe
